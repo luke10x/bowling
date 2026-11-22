@@ -852,13 +852,15 @@ const char *AshlandTerrain::SMOKE_FRAGMENT_SHADER = GLSL_VERSION R"(
         centered.x *= 0.78;
         centered.y *= 1.12;
         float d = length(centered);
+        // Skip transparent quad corners before the two expensive noise fields.
+        if (d >= 1.18)
+            discard;
         float softBody = 1.0 - smoothstep(0.08, 1.18, d);
         float feather = 1.0 - smoothstep(0.46, 1.18, d);
         float mottled = noise(v_uv * 2.0 + v_flowUv + vec2(v_noiseSeed, 0.0));
-        float wisps = noise(v_uv * 5.8 + v_flowUv * 1.7 + vec2(v_noiseSeed * 0.41, 3.7));
         float cloud = softBody * feather;
         cloud *= mix(0.42, 0.92, mottled);
-        cloud *= mix(0.70, 1.0, wisps);
+        cloud *= mix(0.70, 1.0, mottled);
         float centerBoost = mix(1.0, 2.0, 1.0 - smoothstep(0.0, 0.58, d));
         float cameraDist = length(v_worldPos.xz - u_cameraPos.xz);
         float nearFade = smoothstep(20.0, 72.0, cameraDist);

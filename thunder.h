@@ -116,7 +116,7 @@ struct Thunder
 };
 
 const char *Thunder::VERTEX_SHADER = GLSL_VERSION R"(
-precision mediump float;
+precision highp float;
 layout (location = 0) in vec2 a_position;
 out vec2 v_texCoord;
 
@@ -128,7 +128,9 @@ void main()
 )";
 
 const char *Thunder::FRAGMENT_SHADER = GLSL_VERSION R"(
-precision mediump float;
+// Keep procedural noise in high precision: hash() multiplies sine output by
+// 75154, which can overflow mediump on mobile GPUs and erase parts of the bolt.
+precision highp float;
 
 in vec2 v_texCoord;
 uniform float u_screenWidth;

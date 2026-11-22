@@ -110,7 +110,7 @@ struct ExplosionFx
 };
 
 const char *ExplosionFx::VERTEX_SHADER = GLSL_VERSION R"(
-precision mediump float;
+precision highp float;
 layout (location = 0) in vec2 a_position;
 out vec2 v_local;
 uniform mat4 u_model;
@@ -124,7 +124,7 @@ void main() {
 )";
 
 const char *ExplosionFx::FRAGMENT_SHADER = GLSL_VERSION R"(
-precision mediump float;
+precision highp float;
 in vec2 v_local;
 uniform float u_t;
 uniform float u_seed;

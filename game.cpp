@@ -8898,11 +8898,17 @@ static inline void BuildRuneTokenMesh(AssetMesh *mesh, RuneKind kind)
         const glm::vec3 f1(p1.x * radius, p1.y * radius, depth * 0.5f);
         const glm::vec3 b0(p0.x * radius, p0.y * radius, -depth * 0.5f);
         const glm::vec3 b1(p1.x * radius, p1.y * radius, -depth * 0.5f);
-        const glm::vec2 uv0 = iconCenter + p0 * iconHalf * 0.82f;
-        const glm::vec2 uv1 = iconCenter + p1 * iconHalf * 0.82f;
+        // Atlas rects use image-top coordinates while this mesh uses +Y up.
+        // Invert V so the rune is upright on the front face.
+        const glm::vec2 uv0 = iconCenter + glm::vec2(p0.x, -p0.y) * iconHalf * 0.82f;
+        const glm::vec2 uv1 = iconCenter + glm::vec2(p1.x, -p1.y) * iconHalf * 0.82f;
+        // The back face rotates into view after a half turn around Y. Mirror U
+        // there so the rune remains readable instead of appearing reversed.
+        const glm::vec2 backUv0 = iconCenter + glm::vec2(-p0.x, -p0.y) * iconHalf * 0.82f;
+        const glm::vec2 backUv1 = iconCenter + glm::vec2(-p1.x, -p1.y) * iconHalf * 0.82f;
 
         PushTri(vertices, indices, glm::vec3(0.0f, 0.0f, depth * 0.5f), iconCenter, f0, uv0, f1, uv1, frontNormal);
-        PushTri(vertices, indices, glm::vec3(0.0f, 0.0f, -depth * 0.5f), iconCenter, b1, uv1, b0, uv0, backNormal);
+        PushTri(vertices, indices, glm::vec3(0.0f, 0.0f, -depth * 0.5f), iconCenter, b1, backUv1, b0, backUv0, backNormal);
 
         const glm::vec3 sideNormal0 = glm::normalize(glm::vec3(p0.x, p0.y, 0.0f));
         const glm::vec3 sideNormal1 = glm::normalize(glm::vec3(p1.x, p1.y, 0.0f));
@@ -28699,6 +28705,7 @@ END_LINE:
                 (float)ctx->screenHeight,
                 true, // world pass, before HUD
                 flyHudBoundaryThisFrame,
+                flyHudBoundaryThisFrame,
                 3.0f
             );
             glDepthMask(GL_TRUE);
@@ -31732,6 +31739,7 @@ if (!Chest_IsCinematicActive(usr))
 	        (float)ctx->screenHeight,
 	        false, // overlay pass, after HUD
 	        Chest_IsRewardActive(usr) ? -100000 : flyHudBoundaryThisFrame,
+	        flyHudBoundaryThisFrame,
 	        3.0f
 	    );
 }

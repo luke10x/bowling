@@ -24,6 +24,7 @@ void renderFlyingCollectables(
     float screenHeight,
     bool beforeHudPass,
     int hudLevel,
+    int runeHudAlphaLevel,
     float pixelScale
 )
 {
@@ -57,8 +58,9 @@ void renderFlyingCollectables(
         glm::vec2(1.0f),
         1.0f
     );
-    // Before the HUD, coins fly across the 3D scene and need both the atlas
-    // alpha and partial opacity. The later HUD overlay uses full opacity.
+    // Non-rune world flights keep their atlas alpha and partial fade. Rune
+    // opacity is selected per flight below: the chest payout is drawn in the
+    // final overlay pass for layering, even while it is still flying below HUD.
     mainShader->updateUseTextureAlpha(beforeHudPass);
     mainShader->updateColorTintMix(
         glm::vec3(1.0f), 0.0f, beforeHudPass ? 0.70f : 1.0f);
@@ -74,9 +76,19 @@ void renderFlyingCollectables(
     static thread_local std::vector<InstanceData> runInstances;
     runInstances.clear();
     AssetMesh *runMesh = nullptr;
+    bool runUsesTextureAlpha = false;
     const auto drawRun = [&]() {
         if (!runMesh || runInstances.empty())
             return;
+        const bool useTextureAlpha = runUsesTextureAlpha;
+        const float runAlpha = beforeHudPass && runUsesTextureAlpha ? 0.70f : 1.0f;
+        const auto restoreRunShaderState = [&]() {
+            mainShader->updateUseTextureAlpha(beforeHudPass);
+            mainShader->updateColorTintMix(
+                glm::vec3(1.0f), 0.0f, beforeHudPass ? 0.70f : 1.0f);
+        };
+        mainShader->updateUseTextureAlpha(useTextureAlpha);
+        mainShader->updateColorTintMix(glm::vec3(1.0f), 0.0f, runAlpha);
         if (runInstances.size() == 1 && runMesh->instanceData.size() == 1)
         {
             // One reward needs no instance-buffer upload. Keep the original
@@ -86,16 +98,21 @@ void renderFlyingCollectables(
             model *= glm::mat4_cast(instance.instRot);
             model = glm::scale(model, instance.scaleOffset);
             mainShader->renderRealMesh(*runMesh, model, identity, orthoProj);
+            restoreRunShaderState();
             return;
         }
         size_t batchIndex = 0;
         while (batchIndex < kindMeshes.size() && kindMeshes[batchIndex] != runMesh)
             ++batchIndex;
         if (batchIndex == kindMeshes.size())
+        {
+            restoreRunShaderState();
             return;
+        }
         MeshInstanceBatch &gpuBatch = gpuBatches[batchIndex];
         gpuBatch.upload(*runMesh, runInstances);
         mainShader->renderRealMesh(*runMesh, identity, identity, orthoProj, &gpuBatch);
+        restoreRunShaderState();
     };
     for (const CoinFlyAnimation &fly : coinLane->flyAnimations)
     {
@@ -106,11 +123,15 @@ void renderFlyingCollectables(
             ? kindMeshes[kind] : coinMesh;
         if (!mesh)
             continue;
-        if (mesh != runMesh)
+        const bool rune = CollectableVisualKind_IsRune(fly.visualKind);
+        const bool useTextureAlpha = !rune ||
+            (!beforeHudPass && fly.currentPos.y >= runeHudAlphaLevel);
+        if (mesh != runMesh || (!runInstances.empty() && useTextureAlpha != runUsesTextureAlpha))
         {
             drawRun();
             runInstances.clear();
             runMesh = mesh;
+            runUsesTextureAlpha = useTextureAlpha;
         }
 
         InstanceData instance{};

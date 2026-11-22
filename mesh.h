@@ -342,6 +342,7 @@ struct ShaderProgram
     GLint tintMixLocation = -1;
     GLint alphaMultiplierLocation = -1;
     GLint instanceColorTintLocation = -1; // Selects instance color vs. legacy uniform tint.
+    GLint flatLightingLocation = -1;
 
     void cacheMaterialUniforms();
 
@@ -373,6 +374,7 @@ struct ShaderProgram
     void updateUseTextureAlpha(bool useTextureAlpha);
     void updateColorTintMix(glm::vec3 tintColor, float tintMix, float alphaMultiplier);
     void updateInstanceColorTint(bool enabled);
+    void updateFlatLighting(float mix);
     void renderRealMesh(
         AssetMesh &realMesh,
         glm::mat4 modelMatrix,
@@ -515,6 +517,7 @@ const char *ShaderProgram::DEFAULT_FRAGMENT_SHADER =
     uniform float u_tintMix;
     uniform float u_alphaMultiplier;
     uniform float u_instanceColorTint; // Enabled only for the pin batch draw.
+    uniform float u_flatLighting; // Flattens directional shading for selected 2D-facing sprites.
 
     out vec4 FragColor;
 
@@ -618,6 +621,7 @@ const char *ShaderProgram::DEFAULT_FRAGMENT_SHADER =
         float shadow = ShadowCalculation(FragPosLightSpace);
         float lightAmount = ambient + diffuse;
         vec3 litRgb = surfaceColor.rgb * vec3(lightColor * lightAmount) * (1.0 - shadow * 0.2);
+        litRgb = mix(litRgb, surfaceColor.rgb, clamp(u_flatLighting, 0.0, 1.0));
         // v_color is per-instance for the pin VAO and per-vertex elsewhere.
         // The uniform switch preserves every existing mesh's tint behavior.
         vec3 tintColor = u_instanceColorTint > 0.5 ? v_color.rgb : u_tintColor;
@@ -664,6 +668,7 @@ void ShaderProgram::cacheMaterialUniforms()
     tintMixLocation = glGetUniformLocation(this->id, "u_tintMix");
     alphaMultiplierLocation = glGetUniformLocation(this->id, "u_alphaMultiplier");
     instanceColorTintLocation = glGetUniformLocation(this->id, "u_instanceColorTint");
+    flatLightingLocation = glGetUniformLocation(this->id, "u_flatLighting");
     cachedMaterialProgram = this->id;
 }
 
@@ -740,6 +745,13 @@ void ShaderProgram::updateInstanceColorTint(bool enabled)
     glUseProgram(this->id);
     cacheMaterialUniforms();
     glUniform1f(instanceColorTintLocation, enabled ? 1.0f : 0.0f);
+}
+
+void ShaderProgram::updateFlatLighting(float mix)
+{
+    glUseProgram(this->id);
+    cacheMaterialUniforms();
+    glUniform1f(flatLightingLocation, glm::clamp(mix, 0.0f, 1.0f));
 }
 
 /**

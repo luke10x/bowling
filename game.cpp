@@ -8837,11 +8837,12 @@ static inline void PushVertex(
     std::vector<Vertex> &vertices,
     glm::vec3 pos,
     glm::vec2 uv,
-    glm::vec3 normal)
+    glm::vec3 normal,
+    glm::vec4 tint = glm::vec4(1.0f))
 {
     Vertex v = {};
     v.position = {pos.x, pos.y, pos.z};
-    v.color = {1.0f, 1.0f, 1.0f, 1.0f};
+    v.color = {tint.r, tint.g, tint.b, tint.a};
     v.texCoords = {uv.x, uv.y};
     v.normal = {normal.x, normal.y, normal.z};
     vertices.push_back(v);
@@ -8856,12 +8857,13 @@ static inline void PushTri(
     glm::vec2 buv,
     glm::vec3 c,
     glm::vec2 cuv,
-    glm::vec3 normal)
+    glm::vec3 normal,
+    glm::vec4 tint = glm::vec4(1.0f))
 {
     const uint32_t base = (uint32_t)vertices.size();
-    PushVertex(vertices, a, auv, normal);
-    PushVertex(vertices, b, buv, normal);
-    PushVertex(vertices, c, cuv, normal);
+    PushVertex(vertices, a, auv, normal, tint);
+    PushVertex(vertices, b, buv, normal, tint);
+    PushVertex(vertices, c, cuv, normal, tint);
     indices.push_back(base);
     indices.push_back(base + 1);
     indices.push_back(base + 2);
@@ -8880,10 +8882,23 @@ static inline void BuildRuneTokenMesh(AssetMesh *mesh, RuneKind kind)
     const AtlasUvRect icon = Rune_DecalUvRect(kind);
     const glm::vec2 iconCenter((icon.u0 + icon.u1) * 0.5f, (icon.v0 + icon.v1) * 0.5f);
     const glm::vec2 iconHalf((icon.u1 - icon.u0) * 0.5f, (icon.v1 - icon.v0) * 0.5f);
-    const glm::vec2 greyUv(0.685f, 0.635f);
+    // Neutral light-gray atlas sample for the token's narrow beveled sides.
+    const glm::vec2 greyUv(0.1875f, 0.33f);
     const int segments = 40;
     const float radius = 0.52f;
     const float depth = 0.16f;
+    // Keep the full token face, but inset the rune artwork under a gray face
+    // border. Shrinking atlas UVs zooms the artwork in, so use the normal atlas
+    // rect and reduce the geometry radius instead.
+    constexpr float kFlyingRuneArtworkRadius = 0.68f;
+    constexpr float kFlyingRuneUvScale = 0.82f;
+    // The cylindrical rim is a little under-lit by the screen-space light.
+    // Vertex tinting lifts only that rim without washing out the rune art.
+    const glm::vec4 untintedFace(1.0f, 1.0f, 1.0f, 0.0f);
+    // Match the backing pass's solid-gray face so the inset reads as padding,
+    // not as a differently shaded ring.
+    const glm::vec4 tokenFaceFill(0.80f, 0.80f, 0.80f, 1.0f);
+    const glm::vec4 softlyLitRim(1.0f, 1.0f, 1.0f, 0.58f);
     const glm::vec3 frontNormal(0.0f, 0.0f, 1.0f);
     const glm::vec3 backNormal(0.0f, 0.0f, -1.0f);
 
@@ -8898,23 +8913,38 @@ static inline void BuildRuneTokenMesh(AssetMesh *mesh, RuneKind kind)
         const glm::vec3 f1(p1.x * radius, p1.y * radius, depth * 0.5f);
         const glm::vec3 b0(p0.x * radius, p0.y * radius, -depth * 0.5f);
         const glm::vec3 b1(p1.x * radius, p1.y * radius, -depth * 0.5f);
+        const glm::vec2 artworkP0 = p0 * kFlyingRuneArtworkRadius;
+        const glm::vec2 artworkP1 = p1 * kFlyingRuneArtworkRadius;
+        const glm::vec3 fi0(artworkP0.x * radius, artworkP0.y * radius, depth * 0.5f + 0.001f);
+        const glm::vec3 fi1(artworkP1.x * radius, artworkP1.y * radius, depth * 0.5f + 0.001f);
+        const glm::vec3 bi0(artworkP0.x * radius, artworkP0.y * radius, -depth * 0.5f - 0.003f);
+        const glm::vec3 bi1(artworkP1.x * radius, artworkP1.y * radius, -depth * 0.5f - 0.003f);
         // Atlas rects use image-top coordinates while this mesh uses +Y up.
         // Invert V so the rune is upright on the front face.
-        const glm::vec2 uv0 = iconCenter + glm::vec2(p0.x, -p0.y) * iconHalf * 0.82f;
-        const glm::vec2 uv1 = iconCenter + glm::vec2(p1.x, -p1.y) * iconHalf * 0.82f;
+        const glm::vec2 uv0 = iconCenter + glm::vec2(p0.x, -p0.y) * iconHalf * kFlyingRuneUvScale;
+        const glm::vec2 uv1 = iconCenter + glm::vec2(p1.x, -p1.y) * iconHalf * kFlyingRuneUvScale;
         // The back face rotates into view after a half turn around Y. Mirror U
         // there so the rune remains readable instead of appearing reversed.
-        const glm::vec2 backUv0 = iconCenter + glm::vec2(-p0.x, -p0.y) * iconHalf * 0.82f;
-        const glm::vec2 backUv1 = iconCenter + glm::vec2(-p1.x, -p1.y) * iconHalf * 0.82f;
+        const glm::vec2 backUv0 = iconCenter + glm::vec2(-p0.x, -p0.y) * iconHalf * kFlyingRuneUvScale;
+        const glm::vec2 backUv1 = iconCenter + glm::vec2(-p1.x, -p1.y) * iconHalf * kFlyingRuneUvScale;
 
-        PushTri(vertices, indices, glm::vec3(0.0f, 0.0f, depth * 0.5f), iconCenter, f0, uv0, f1, uv1, frontNormal);
-        PushTri(vertices, indices, glm::vec3(0.0f, 0.0f, -depth * 0.5f), iconCenter, b1, backUv1, b0, backUv0, backNormal);
+        PushTri(vertices, indices, glm::vec3(0.0f, 0.0f, depth * 0.5f), iconCenter,
+            fi0, uv0, fi1, uv1, frontNormal, untintedFace);
+        PushTri(vertices, indices, glm::vec3(0.0f, 0.0f, -depth * 0.5f - 0.002f), iconCenter,
+            bi1, backUv1, bi0, backUv0, backNormal, untintedFace);
+
+        // Complete each face with a neutral-gray outer ring. This preserves
+        // the coin diameter and gives even wide glyphs like the skull padding.
+        PushTri(vertices, indices, f0, greyUv, f1, greyUv, fi1, greyUv, frontNormal, tokenFaceFill);
+        PushTri(vertices, indices, f0, greyUv, fi1, greyUv, fi0, greyUv, frontNormal, tokenFaceFill);
+        PushTri(vertices, indices, b0, greyUv, bi1, greyUv, b1, greyUv, backNormal, tokenFaceFill);
+        PushTri(vertices, indices, b0, greyUv, bi0, greyUv, bi1, greyUv, backNormal, tokenFaceFill);
 
         const glm::vec3 sideNormal0 = glm::normalize(glm::vec3(p0.x, p0.y, 0.0f));
         const glm::vec3 sideNormal1 = glm::normalize(glm::vec3(p1.x, p1.y, 0.0f));
         const glm::vec3 sideNormal = glm::normalize(sideNormal0 + sideNormal1);
-        PushTri(vertices, indices, f0, greyUv, b0, greyUv, b1, greyUv, sideNormal);
-        PushTri(vertices, indices, f0, greyUv, b1, greyUv, f1, greyUv, sideNormal);
+        PushTri(vertices, indices, f0, greyUv, b0, greyUv, b1, greyUv, sideNormal, softlyLitRim);
+        PushTri(vertices, indices, f0, greyUv, b1, greyUv, f1, greyUv, sideNormal, softlyLitRim);
     }
 
     MeshData md = {

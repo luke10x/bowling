@@ -58,9 +58,8 @@ void renderFlyingCollectables(
         glm::vec2(1.0f),
         1.0f
     );
-    // Non-rune world flights keep their atlas alpha and partial fade. Rune
-    // opacity is selected per flight below: the chest payout is drawn in the
-    // final overlay pass for layering, even while it is still flying below HUD.
+    // Rune flights draw a separate gray backing pass below the transparent
+    // atlas artwork. Clay uses its own containers and never enters this path.
     mainShader->updateUseTextureAlpha(beforeHudPass);
     mainShader->updateColorTintMix(
         glm::vec3(1.0f), 0.0f, beforeHudPass ? 0.70f : 1.0f);
@@ -77,41 +76,86 @@ void renderFlyingCollectables(
     runInstances.clear();
     AssetMesh *runMesh = nullptr;
     bool runUsesTextureAlpha = false;
+    bool runIsRune = false;
+    bool runRuneIsOnHud = false;
     const auto drawRun = [&]() {
         if (!runMesh || runInstances.empty())
             return;
-        const bool useTextureAlpha = runUsesTextureAlpha;
-        const float runAlpha = beforeHudPass && runUsesTextureAlpha ? 0.70f : 1.0f;
+        const GLboolean cullWasEnabled = glIsEnabled(GL_CULL_FACE);
+        GLint previousCullFace = GL_BACK;
+        GLint previousFrontFace = GL_CCW;
+        glGetIntegerv(GL_CULL_FACE_MODE, &previousCullFace);
+        glGetIntegerv(GL_FRONT_FACE, &previousFrontFace);
+        if (runIsRune)
+        {
+            // Rune tokens have a textured front and back. While spinning,
+            // cull the far face so its artwork cannot show through the near
+            // face's transparent pixels.
+            glCullFace(GL_BACK);
+            glFrontFace(GL_CCW);
+            glEnable(GL_CULL_FACE);
+        }
+        const float runAlpha = runIsRune
+            ? (runRuneIsOnHud ? 0.5f : 1.0f)
+            : (beforeHudPass ? 0.70f : 1.0f);
         const auto restoreRunShaderState = [&]() {
             mainShader->updateUseTextureAlpha(beforeHudPass);
             mainShader->updateColorTintMix(
                 glm::vec3(1.0f), 0.0f, beforeHudPass ? 0.70f : 1.0f);
+            mainShader->updateInstanceColorTint(false);
+            mainShader->updateFlatLighting(0.0f);
+            glCullFace(static_cast<GLenum>(previousCullFace));
+            glFrontFace(static_cast<GLenum>(previousFrontFace));
+            if (cullWasEnabled)
+                glEnable(GL_CULL_FACE);
+            else
+                glDisable(GL_CULL_FACE);
         };
-        mainShader->updateUseTextureAlpha(useTextureAlpha);
-        mainShader->updateColorTintMix(glm::vec3(1.0f), 0.0f, runAlpha);
-        if (runInstances.size() == 1 && runMesh->instanceData.size() == 1)
-        {
-            // One reward needs no instance-buffer upload. Keep the original
-            // single-item path cheaper than uploading a batch.
-            const InstanceData &instance = runInstances.front();
-            glm::mat4 model = glm::translate(identity, instance.positionOffset);
-            model *= glm::mat4_cast(instance.instRot);
-            model = glm::scale(model, instance.scaleOffset);
-            mainShader->renderRealMesh(*runMesh, model, identity, orthoProj);
-            restoreRunShaderState();
-            return;
-        }
+        const bool useSingleInstancePath =
+            runInstances.size() == 1 && runMesh->instanceData.size() == 1;
         size_t batchIndex = 0;
         while (batchIndex < kindMeshes.size() && kindMeshes[batchIndex] != runMesh)
             ++batchIndex;
-        if (batchIndex == kindMeshes.size())
+        if (!useSingleInstancePath && batchIndex == kindMeshes.size())
         {
             restoreRunShaderState();
             return;
         }
-        MeshInstanceBatch &gpuBatch = gpuBatches[batchIndex];
-        gpuBatch.upload(*runMesh, runInstances);
-        mainShader->renderRealMesh(*runMesh, identity, identity, orthoProj, &gpuBatch);
+
+        MeshInstanceBatch *gpuBatch = nullptr;
+        if (!useSingleInstancePath)
+        {
+            gpuBatch = &gpuBatches[batchIndex];
+            gpuBatch->upload(*runMesh, runInstances);
+        }
+        const auto renderCurrentPass = [&](bool runeBackingPass) {
+            mainShader->updateInstanceColorTint(runIsRune && !runeBackingPass);
+            mainShader->updateFlatLighting(runIsRune && !runeBackingPass ? 0.30f : 0.0f);
+            mainShader->updateUseTextureAlpha(
+                runeBackingPass ? false : runUsesTextureAlpha);
+            mainShader->updateColorTintMix(
+                runeBackingPass ? glm::vec3(0.80f) : glm::vec3(1.0f),
+                runeBackingPass ? 1.0f : 0.0f,
+                runAlpha);
+            if (useSingleInstancePath)
+            {
+                // One reward needs no instance-buffer upload. Keep the original
+                // single-item path cheaper than uploading a batch.
+                const InstanceData &instance = runInstances.front();
+                glm::mat4 model = glm::translate(identity, instance.positionOffset);
+                model *= glm::mat4_cast(instance.instRot);
+                model = glm::scale(model, instance.scaleOffset);
+                mainShader->renderRealMesh(*runMesh, model, identity, orthoProj);
+            }
+            else
+            {
+                mainShader->renderRealMesh(
+                    *runMesh, identity, identity, orthoProj, gpuBatch);
+            }
+        };
+        if (runIsRune)
+            renderCurrentPass(true);
+        renderCurrentPass(false);
         restoreRunShaderState();
     };
     for (const CoinFlyAnimation &fly : coinLane->flyAnimations)
@@ -124,14 +168,18 @@ void renderFlyingCollectables(
         if (!mesh)
             continue;
         const bool rune = CollectableVisualKind_IsRune(fly.visualKind);
-        const bool useTextureAlpha = !rune ||
-            (!beforeHudPass && fly.currentPos.y >= runeHudAlphaLevel);
-        if (mesh != runMesh || (!runInstances.empty() && useTextureAlpha != runUsesTextureAlpha))
+        const bool runeIsOnHud = rune && !beforeHudPass &&
+            fly.currentPos.y >= runeHudAlphaLevel;
+        const bool useTextureAlpha = true;
+        if (mesh != runMesh || (!runInstances.empty() &&
+            (useTextureAlpha != runUsesTextureAlpha || rune != runIsRune || runeIsOnHud != runRuneIsOnHud)))
         {
             drawRun();
             runInstances.clear();
             runMesh = mesh;
             runUsesTextureAlpha = useTextureAlpha;
+            runIsRune = rune;
+            runRuneIsOnHud = runeIsOnHud;
         }
 
         InstanceData instance{};

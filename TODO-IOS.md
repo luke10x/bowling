@@ -1,44 +1,45 @@
 # iOS release readiness
 
-**Completion: 22% (2 of 9 checklist items verified complete).** Count only checked top-level items; incomplete and unverified items count as zero. An unsigned Debug build is evidence of a build path, not an App Store release.
+**Completion: 44% (4 of 9 checklist items verified complete).** Count only checked top-level items; incomplete and unverified items count as zero. Xcode reported a successful archive and upload on 22 November 2026; App Store Connect processing and TestFlight installation remain unverified.
 
 ## Checklist
 
-- [ ] Xcode and iOS SDK release build — **unverified**
-- [x] ARM64 device build output — **complete for Debug**
-- [x] SDL2 static integration — **complete for Debug**
-- [ ] Distribution signing and archive — **incomplete / unverified**
+- [x] Xcode and iOS SDK release build — **complete locally**
+- [x] ARM64 device build output — **complete for Release archive**
+- [x] SDL2 static integration — **complete for Release archive**
+- [x] Distribution signing, archive and upload — **complete per Xcode**
 - [ ] App and SDK privacy manifests — **unverified**
 - [ ] Privacy, ads and App Store declarations — **unverified**
 - [ ] Lifecycle and device testing — **unverified**
-- [ ] TestFlight distribution — **unverified**
+- [ ] TestFlight installation and testing — **unverified**
 - [ ] App Store release readiness — **unverified**
 
 ## Detailed items and verification criteria
 
-### 1. Xcode and iOS SDK release build — unverified
+### 1. Xcode and iOS SDK release build — complete locally
 
-- **Complete in local setup only:** `xcodebuild -version` reports **Xcode 26.2**. The Xcode project sets `SDKROOT = iphoneos` and an iOS **13.0** deployment target. `ios-project/IOS-JOURNAL.md` records a successful unsigned device Debug build.
-- **Unverified:** A clean Release archive using the SDK required at submission time, deployment target support, and App Store validation.
-- **Verify:** On the submission machine, inspect the selected Xcode/iOS SDK, perform a clean `Release` archive for `generic/platform=iOS`, and validate the archive in Xcode/App Store Connect.
+- **Complete:** Xcode 26.2 produced a successful `Release` archive for `generic/platform=iOS` on 22 November 2026 at `build/ios/AngelBall.xcarchive`. The project uses the iPhoneOS SDK and an iOS 13.0 deployment target.
+- **Unverified:** App Store Connect's post-upload processing and any later SDK requirement at public submission time.
+- **Verify:** Check the uploaded build's processing status and warnings in App Store Connect, then repeat the archive with the submission-time Xcode if required.
 
-### 2. ARM64 device output — complete for Debug
+### 2. ARM64 device output — complete for Release archive
 
-- **Complete:** `Makefile.ios` sets `CMAKE_OSX_ARCHITECTURES=arm64` for SDL2/Jolt. The local `build/ios/DerivedData/Build/Products/Debug-iphoneos/ios-project.app/ios-project` is a **Mach-O arm64** executable with `MinimumOSVersion` **13.0**.
-- **Unverified:** ARM64 architecture and third-party binary slices in the final distribution archive.
-- **Verify:** Inspect the Release archive executable and embedded libraries with `lipo -info` or `file`, then install its signed build on a supported iPhone.
+- **Complete:** `lipo -info` reports `arm64` for the archived `Angel Ball.app/Angel Ball` executable. `Makefile.ios` sets `CMAKE_OSX_ARCHITECTURES=arm64` for SDL2 and Jolt.
+- **Unverified:** Installation and behaviour of the uploaded build on a supported iPhone.
+- **Verify:** Install it through TestFlight, launch it and check gameplay and ads on device.
 
-### 3. SDL2 integration — complete for Debug
+### 3. SDL2 integration — complete for Release archive
 
-- **Complete:** `Makefile.ios` builds SDL2 as a static iOS library; `ios-project/ios-project.xcconfig` links `-lSDL2` and `-lSDL2main`. A local `build/ios/usr/lib/libSDL2.a` and unsigned Debug app are present.
-- **Unverified:** Release archive linkage and device behaviour with the current SDL2 build.
-- **Verify:** Rebuild SDL2 for the intended SDK and ARM64 target, archive Release, inspect the linked app and launch it on a supported device.
+- **Complete:** `Makefile.ios` builds SDL2 as a static iOS library; the Xcode project links `-lSDL2` and `-lSDL2main`, and the Release archive linked successfully after ImGui was removed.
+- **Unverified:** SDL2 lifecycle behaviour in the uploaded build.
+- **Verify:** Install through TestFlight and test launch, controls, audio, backgrounding and foregrounding.
 
-### 4. Distribution signing and archive — incomplete / unverified
+### 4. Distribution signing, archive and upload — complete per Xcode
 
-- **Incomplete:** `Makefile.ios build` explicitly sets `CODE_SIGNING_ALLOWED=NO` and produces an unsigned Debug app. The Xcode project has automatic signing and a development team configured, but this does not prove distribution signing.
-- **Unverified:** Distribution certificate, provisioning, bundle identifier registration, entitlements, signed `.xcarchive` and export.
-- **Verify:** Select the correct App Store Connect team and bundle ID, create a signed Release archive, validate signing and entitlements, and export or upload it successfully.
+- **Complete:** The project uses automatic signing with team `5ZNBB58RYW` and bundle ID `dev.luke10x.angelball`. `xcodebuild archive` succeeded; `xcodebuild -exportArchive` with App Store Connect upload destination reported `Uploaded ios-project` and `EXPORT SUCCEEDED` on 22 November 2026.
+- **Unverified:** App Store Connect processing, availability for testers and Apple's final validation. The archive's signing identity was Apple Development; Xcode handled export/upload signing automatically.
+- **Warning:** Xcode reported missing dSYMs for Google Mobile Ads and User Messaging Platform frameworks. Upload succeeded, but those frameworks may have less useful crash symbolication.
+- **Verify:** Check the build under TestFlight in App Store Connect, resolve any processing or compliance issues, and install the processed build on device.
 
 ### 5. App and SDK privacy manifests — unverified
 
@@ -58,10 +59,11 @@
 - **Unverified:** Backgrounding, foregrounding, interruptions, calls, audio route changes, ad return, memory pressure, rendering context recovery and saved progress on supported iPhones/iPads.
 - **Verify:** Run a signed device build through these cases, including termination/relaunch; confirm rendering, sound, controls and progress recover without crashes.
 
-### 8. TestFlight — unverified
+### 8. TestFlight installation and testing — unverified
 
-- **Unverified:** Upload, processing, internal/external tester access, feedback and crash review. No TestFlight or App Store Connect evidence is in this repository.
-- **Verify:** Upload the signed archive, install from TestFlight on supported devices, complete a test matrix and resolve reported crashes and review issues.
+- **Complete per Xcode:** The signed archive upload succeeded on 22 November 2026.
+- **Unverified:** Processing, internal/external tester access, installation, feedback and crash review.
+- **Verify:** Confirm processing in App Store Connect, install from TestFlight on supported devices, complete a test matrix and resolve reported crashes and review issues.
 
 ### 9. App Store release readiness — unverified
 

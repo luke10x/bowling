@@ -4382,7 +4382,7 @@ inline void Tracker_BuildLoadErrorWindow(Tracker *self, Clayton *clayton)
     }
 }
 
-inline void Tracker_BuildHud(Tracker *self, Clayton *clayton)
+inline void Tracker_BuildHud(Tracker *self, Clayton *clayton, float topInset = 0.0f)
 {
     if (!self || !self->active || !clayton) return;
 
@@ -4420,7 +4420,9 @@ inline void Tracker_BuildHud(Tracker *self, Clayton *clayton)
             6.0f + 6.0f + 42.0f + 6.0f + 28.0f + trackerRecorderRowHeight + 6.0f +
             (trackerMiniKeyboardVisible ? trackerMiniKeyboardHeight + 6.0f : 0.0f) +
             trackerFooterHeight;
-        trackerViewportHeight = std::max(80.0f, portraitBox.height - trackerChromeHeight);
+        // The tracker HUD is laid out below the platform safe-area spacer inside
+        // Portrait area, so its usable height is smaller than Portrait area's box.
+        trackerViewportHeight = std::max(80.0f, portraitBox.height - std::max(0.0f, topInset) - trackerChromeHeight);
     }
 
     CLAY(

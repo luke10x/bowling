@@ -49,11 +49,6 @@ static inline bool Cheats_MatchesCaseInsensitive(const UserContext *usr, const c
     return usr && Cheats_TextMatchesCaseInsensitive(usr->username, usr->username_len, code);
 }
 
-static inline bool Cheats_ShouldShowImgui(const UserContext *usr)
-{
-    return usr && (usr->cheatImguiUnlocked || Cheats_MatchesCaseInsensitive(usr, "GUGUCAS"));
-}
-
 static inline bool Cheats_ShouldUnlockMinigames(const UserContext *usr)
 {
     return usr && usr->cheatMinigamesUnlocked;
@@ -119,12 +114,6 @@ static inline bool Cheats_ApplyCode(UserContext *usr, const char *code, int32_t 
         if (Runes_AreAllowedInCurrentMode(usr))
             RuneFab_RebuildSlots(usr);
         Progress_SaveUnlocksAndBank(usr);
-        activated = true;
-    }
-
-    if (Cheats_TextMatchesCaseInsensitive(code, codeLen, "GUGUCAS"))
-    {
-        usr->cheatImguiUnlocked = true;
         activated = true;
     }
 

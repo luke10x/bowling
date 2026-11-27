@@ -265,7 +265,6 @@ static inline void Game_ShowMoneyReward(SDL_AudioDeviceID audioDevice)
 #include "chest.h"
 #include "animation/anim_player.h"
 #include "wings.h"
-#include "mod_imgui.h"
 #include "oil/oilmap.h"
 #include "particles.h"
 #include "houses/houses.h"
@@ -1417,7 +1416,6 @@ struct UserContext
     uint64_t lastFrameTime = 0;
     TimePoint last = Clock::now();
     uint64_t totalFrames = 0;
-    ModImgui imgui;
     bool iosDeferredSoundInitDone = false;
 
     float throwingTime;
@@ -1441,7 +1439,6 @@ struct UserContext
     bool chestSpawnRollMadeThisThrow = false;
     bool chestSpawnedThisThrow = false;
     bool cheatChestEveryFrame = false;
-    bool cheatImguiUnlocked = false;
     bool cheatMinigamesUnlocked = false;
     glm::vec3 chestCollectiblePos = glm::vec3(0.0f);
     glm::vec3 chestCollectStartPos = glm::vec3(0.0f);
@@ -1659,7 +1656,6 @@ struct UserContext
     DialogBox dialog;
     bool firstGameStoryShown = false;
     bool shouldShowClayDebug;
-    bool shouldShowImgui;
 
     Transition trans;
     Circle circle;
@@ -1737,7 +1733,7 @@ struct UserContext
 	float laneRestitution = 0.01f;
 	float lanePushbackStrength = 33.0f;
 	// Asymmetric oil cover: per-side fade start/end in meters from lane start (LANE_Z_START).
-	// We expose End first then Start in ImGui to match perspective view (pins are "forward").
+	// We expose End first then Start to match perspective view (pins are "forward").
 	float leftOilFadeEndM = 13.3f;
 	float rightOilFadeEndM = 13.3f;
 	float leftOilFadeStartM = 8.3f;
@@ -1897,7 +1893,6 @@ struct UserContext
 	Particles particles;
 
     CatalogItem myBall;
-    CatalogItem imguiBall;
     int sectors;
 
     // Spin params
@@ -15089,15 +15084,12 @@ static inline void PhysicsResetForMode(UserContext *usr, bool reviveAll)
 void vtx::hang(vtx::VertexContext *ctx)
 {
     UserContext *usr = static_cast<UserContext *>(ctx->usrptr);
-    usr->imgui.hangImgui(ctx);
-    // TODO I guess it is leaking memory, but I can live with that in dev build
 }
 
 void vtx::load(vtx::VertexContext *ctx)
 {
     UserContext *usr = static_cast<UserContext *>(ctx->usrptr);
 
-    usr->imgui.loadImgui(ctx);
     usr->water.loadWaterShader();
     usr->glacier.loadGlacierShader();
     usr->forest.loadForestShader();
@@ -15164,7 +15156,7 @@ struct BallPhysicsMapping
     static constexpr float CATALOG_BUFF_MIN = 0.0f;
     static constexpr float CATALOG_BUFF_MAX = 1.0f;
 
-    // Target physics/gameplay ranges (from your ImGui sliders)
+    // Target physics/gameplay ranges (from the former tuner ranges)
     static constexpr float PHYSICS_MASS_MIN = 2.5f;
     static constexpr float PHYSICS_MASS_MAX = 8.0f;
     static constexpr float PHYSICS_SPIN_MIN = 0.1f;
@@ -19710,7 +19702,6 @@ void BallStats_OnBallChange(const CatalogItem *ball, UserContext *usr)
     );
 
     std::memcpy(&usr->myBall, ball, sizeof(CatalogItem));
-    std::memcpy(&usr->imguiBall, ball, sizeof(CatalogItem));
     usr->selectedBallId = ball->id;
 
     BallStats_ApplyCatalog(usr, *ball);
@@ -19785,7 +19776,7 @@ void BallStats_EveryFrame(UserContext *usr, glm::mat4 ballModel)
         usr->phy.set_ball_friction(currentFriction);
     }
 
-	    // Lane friction + pushback are lane-level tunables (shown in ImGui).
+	    // Lane friction + pushback are lane-level tunables .
 	    usr->phy.apply_friction_to_lane(LaneEffectiveFriction(usr));
 	    usr->phy.apply_restitution_to_lane(glm::clamp(usr->laneRestitution, 0.0f, 1.0f));
 	    usr->phy.set_ball_restitution(glm::clamp(usr->ballRestitution, 0.0f, 1.0f));
@@ -19981,9 +19972,6 @@ void vtx::init(vtx::VertexContext *ctx)
 	        usr->clayToTexDecalAtlas.init();
 	        checkOpenGLError("INIT_GAME_AFTER_CLAY_DECAL_ATLAS");
 	
-	    usr->imgui.loadImgui(ctx);
-	    checkOpenGLError("INIT_GAME_AFTER_IMGUI");
-
     glEnable(GL_BLEND);
     // Enables blending, which allows transparent textures to be rendered
     // properly.
@@ -20128,7 +20116,6 @@ void vtx::init(vtx::VertexContext *ctx)
 	    usr->clayton.renderer.imageTextures[3] = usr->oilRenderTex.colorTexture;
 
     usr->shouldShowClayDebug = false;
-    usr->shouldShowImgui = false;
     Clay_SetDebugModeEnabled(usr->shouldShowClayDebug);
 
     usr->enjoy.resetJoystick();
@@ -21318,7 +21305,6 @@ void vtx::loop(vtx::VertexContext *ctx)
             usr->settings.performanceAnalysisEnabled = !usr->settings.performanceAnalysisEnabled;
             continue;
         }
-        usr->imgui.processEvent(&e, ctx);
 
         float pixelRatio = ctx->pixelRatio;
 #if defined(__ANDROID__) || defined(ANDROID)
@@ -22229,10 +22215,6 @@ void vtx::loop(vtx::VertexContext *ctx)
             {
                 usr->shouldShowClayDebug = !usr->shouldShowClayDebug;
                 Clay_SetDebugModeEnabled(usr->shouldShowClayDebug);
-            }
-            if (e.key.keysym.sym == SDLK_F6)
-            {
-                usr->shouldShowImgui = !usr->shouldShowImgui;
             }
             if (e.key.keysym.sym == SDLK_SPACE)
             {
@@ -23307,8 +23289,7 @@ void vtx::loop(vtx::VertexContext *ctx)
         float farPlane = aspectRatio < 0.60f ? 40.0f : 35.0f;
         usr->perspectiveMat = glm::perspective(fov, aspectRatio, nearPlane, farPlane);
 
-        usr->imgui.loadImgui(ctx);
-    }
+        }
 
     float TUNE = 200.0f;
     int movePivot = 0;
@@ -29722,7 +29703,13 @@ END_LINE:
                     if (usr->gameMode == UserContext::GameMode::TRACKER)
                     {
                         usr->tracker.externalWindowOpen = usr->windowStack.count > 0 || usr->dialog.active;
-                        Tracker_BuildHud(&usr->tracker, &usr->clayton);
+                        float trackerTopInset = 0.0f;
+#if defined(TARGET_OS_IOS) && TARGET_OS_IOS
+                        trackerTopInset = ctx->iosSafeAreaTop;
+#elif defined(__ANDROID__) || defined(ANDROID)
+                        trackerTopInset = ctx->androidSafeAreaTop;
+#endif
+                        Tracker_BuildHud(&usr->tracker, &usr->clayton, trackerTopInset);
                     }
                     else if (usr->gameMode != UserContext::GameMode::SCHOOL &&
                              usr->gameMode != UserContext::GameMode::MINIGAME)
@@ -31777,398 +31764,6 @@ if (!Chest_IsCinematicActive(usr))
 // Restore state
 glEnable(GL_DEPTH_TEST);
 glDepthMask(GL_TRUE);
-}
-
-usr->shouldShowImgui = Cheats_ShouldShowImgui(usr);
-if (usr->shouldShowImgui)
-{
-    usr->imgui.beginImgui();
-
-    /* ball stats editor */ {
-        if (!usr->shouldShowImgui)
-            return;
-
-        ImGui::Begin("🎳 Ball Tuner (Live)");
-
-        // ── HELPER: Inline status label ────────────────────────────────
-        auto DrawStatus = [](float val, float min, float max)
-        {
-            ImGui::SameLine();
-            if (val < min)
-                ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "[less]");
-            else if (val > max)
-                ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "[more]");
-            else
-                ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.4f, 1.0f), "[in range]");
-        };
-
-        // ── HELPER: Push changes to physics immediately ────────────────
-        auto ApplyLive = [&]()
-        {
-            usr->myBall = usr->imguiBall;
-            BallStats_ApplyCatalog(usr, usr->myBall);
-        };
-
-        ImGui::Text("Catalog Properties (0.0–1.0)");
-        ImGui::Separator();
-
-        // Mass
-        {
-            bool changed = ImGui::SliderFloat("Mass", &usr->imguiBall.mass, 0.0f, 1.0f, "%.3f");
-            DrawStatus(
-                usr->imguiBall.mass,
-                BallPhysicsMapping::CATALOG_MASS_MIN,
-                BallPhysicsMapping::CATALOG_MASS_MAX
-            );
-            if (changed)
-                ApplyLive();
-        }
-        // Spin
-        {
-            bool changed = ImGui::SliderFloat("Spin", &usr->imguiBall.spin, 0.0f, 1.0f, "%.3f");
-            DrawStatus(
-                usr->imguiBall.spin,
-                BallPhysicsMapping::CATALOG_SPIN_MIN,
-                BallPhysicsMapping::CATALOG_SPIN_MAX
-            );
-            if (changed)
-                ApplyLive();
-        }
-        // Skid
-        {
-            bool changed = ImGui::SliderFloat("Skid", &usr->imguiBall.skid, 0.0f, 1.0f, "%.3f");
-            DrawStatus(
-                usr->imguiBall.skid,
-                BallPhysicsMapping::CATALOG_SKID_MIN,
-                BallPhysicsMapping::CATALOG_SKID_MAX
-            );
-            if (changed)
-                ApplyLive();
-        }
-        // Bite
-        {
-            bool changed = ImGui::SliderFloat("Bite", &usr->imguiBall.bite, 0.0f, 1.0f, "%.3f");
-            DrawStatus(
-                usr->imguiBall.bite,
-                BallPhysicsMapping::CATALOG_BITE_MIN,
-                BallPhysicsMapping::CATALOG_BITE_MAX
-            );
-            if (changed)
-                ApplyLive();
-        }
-        // LaunchBuff
-        {
-            bool changed =
-                ImGui::SliderFloat("LaunchBuff", &usr->imguiBall.launchBuff, 0.0f, 1.0f, "%.3f");
-            DrawStatus(
-                usr->imguiBall.launchBuff,
-                BallPhysicsMapping::CATALOG_BUFF_MIN,
-                BallPhysicsMapping::CATALOG_BUFF_MAX
-            );
-            if (changed)
-                ApplyLive();
-        }
-        // HitBuff
-        {
-            bool changed =
-                ImGui::SliderFloat("HitBuff", &usr->imguiBall.hitBuff, 0.0f, 1.0f, "%.3f");
-            DrawStatus(
-                usr->imguiBall.hitBuff,
-                BallPhysicsMapping::CATALOG_BUFF_MIN,
-                BallPhysicsMapping::CATALOG_BUFF_MAX
-            );
-            if (changed)
-                ApplyLive();
-        }
-        // Restitution (bounciness)
-        {
-            bool changed =
-                ImGui::SliderFloat("Restitution", &usr->imguiBall.restitution, 0.0f, 0.6f, "%.3f");
-            if (changed)
-                ApplyLive();
-        }
-
-	        ImGui::Spacing();
-	        if (ImGui::Button("↺ Reset to Original", ImVec2(-1, 0)))
-	        {
-	            usr->imguiBall = g_ballCatalog[usr->myBall.id];
-	            ApplyLive();
-	        }
-
-		        ImGui::Spacing();
-			        ImGui::Text("Lane Tuning (Live)");
-			        ImGui::Separator();
-			        {
-			            ImGui::SliderFloat("Lane Friction", &usr->laneFriction, 0.0f, 0.20f, "%.3f");
-			            ImGui::SliderFloat("Lane Restitution", &usr->laneRestitution, 0.0f, 0.5f, "%.3f");
-			            ImGui::SliderFloat("Oil Thickness", &usr->laneOilThickness, 0.0f, 1.0f, "%.2f");
-			            ImGui::SliderFloat("Oil Thickness Decay / m", &usr->oilThicknessDecayPerBallTravel, 0.0f, 0.05f, "%.4f");
-			            ImGui::SliderFloat("Carrydown / m", &usr->oilCarrydownPerBallTravelM, 0.0f, 0.15f, "%.3f");
-			            ImGui::SliderFloat("Pushback Strength", &usr->lanePushbackStrength, 0.0f, 50.0f, "%.1f");
-
-		            float oilEnds[2] = { usr->leftOilFadeEndM, usr->rightOilFadeEndM };
-		            float oilStarts[2] = { usr->leftOilFadeStartM, usr->rightOilFadeStartM };
-		            if (ImGui::SliderFloat2("Oil Fade End (LE/RE m)", oilEnds, 0.0f, 18.3f, "%.2f"))
-		            {
-		                usr->leftOilFadeEndM = oilEnds[0];
-		                usr->rightOilFadeEndM = oilEnds[1];
-		            }
-		            if (ImGui::SliderFloat2("Oil Fade Start (LS/RS m)", oilStarts, 0.0f, 18.3f, "%.2f"))
-		            {
-		                usr->leftOilFadeStartM = oilStarts[0];
-		                usr->rightOilFadeStartM = oilStarts[1];
-		            }
-		            // Keep per-side ordering sane.
-		            if (usr->leftOilFadeStartM > usr->leftOilFadeEndM)
-		                std::swap(usr->leftOilFadeStartM, usr->leftOilFadeEndM);
-		            if (usr->rightOilFadeStartM > usr->rightOilFadeEndM)
-		                std::swap(usr->rightOilFadeStartM, usr->rightOilFadeEndM);
-
-			
-		            // Debug readout at x=0 (both sides equal weight).
-		            float midStart = 0.5f * (usr->leftOilFadeStartM + usr->rightOilFadeStartM);
-		            float midEnd = 0.5f * (usr->leftOilFadeEndM + usr->rightOilFadeEndM);
-		            float zFadeStart = BallFrictionTuning::LANE_Z_START + midStart;
-		            float zFadeEnd = BallFrictionTuning::LANE_Z_START + midEnd;
-		            ImGui::Text("skidFade z @x=0: %.2f .. %.2f", zFadeStart, zFadeEnd);
-		            float oilT = glm::clamp(usr->laneOilThickness, 0.0f, 1.0f);
-		            float startScale = glm::mix(1.0f, usr->ballSkidStartScale, oilT);
-		            ImGui::Text("oil startScale: %.2f", startScale);
-			            ImGui::Text("wear L/R/Total (m): %.2f / %.2f / %.2f", usr->oilWearLeftM, usr->oilWearRightM, usr->oilWearTotalM);
-			        }
-
-		        ImGui::Spacing();
-		        ImGui::Text("Jolt Materials (Live)");
-		        ImGui::Separator();
-		        {
-		            ImGui::SliderFloat("Pins Restitution", &usr->pinRestitution, 0.0f, 0.8f, "%.3f");
-		            ImGui::SliderFloat("Pins Friction", &usr->pinFriction, 0.0f, 1.0f, "%.3f");
-		            ImGui::SliderFloat("Pins Mass (kg)", &usr->pinMass, 0.2f, 3.0f, "%.2f");
-		        }
-
-		        ImGui::Spacing();
-			        ImGui::Text("Scene Tuning (Live)");
-		        ImGui::Separator();
-		        {
-		            bool changed = false;
-		            changed |= ImGui::SliderFloat("Pivot Y", &usr->scene.pivotY, 0.6f, 2.0f, "%.2f");
-		            changed |= ImGui::SliderFloat("Pivot Z", &usr->scene.pivotZ, -22.0f, -16.0f, "%.2f");
-	            changed |= ImGui::SliderFloat("Release Offset MaxFrac", &usr->scene.releaseOffsetFracMax, 0.0f, 0.50f, "%.2f");
-	            changed |= ImGui::SliderFloat("Idle Ball Y", &usr->scene.idleBallY, 0.05f, 0.8f, "%.2f");
-	            changed |= ImGui::SliderFloat("Idle Ball ZOffset", &usr->scene.idleBallOffsetZFromPivot, 0.5f, 4.0f, "%.2f");
-	            ImGui::SliderFloat("Cam Eye Y", &usr->scene.camEyeY, 0.2f, 2.0f, "%.2f");
-	            ImGui::SliderFloat("Cam Eye ZFromBall", &usr->scene.camEyeZFromBall, -6.0f, 1.0f, "%.2f");
-	            ImGui::SliderFloat("Cam Target ZFromBall", &usr->scene.camTargetZFromBall, 0.0f, 8.0f, "%.2f");
-	            if (changed && (usr->phase == UserContext::Phase::AIM || usr->phase == UserContext::Phase::SWING))
-	            {
-	                usr->pivotPoint = Scene_PivotPoint(usr->scene);
-	                usr->phy.change_pivot_point(usr->pivotPoint);
-	            }
-	            ImGui::Text("releaseOffsetZ (derived): %.2f", usr->scene.releaseOffsetZ);
-	            ImGui::Text("releasePlaneZ: %.2f", usr->pivotPoint.z + usr->scene.releaseOffsetZ);
-	            ImGui::Text("idleBallZ: %.2f", usr->scene.pivotZ + usr->scene.idleBallOffsetZFromPivot);
-	            if (ImGui::Button("Reset Scene Defaults", ImVec2(-1, 0)))
-	            {
-	                usr->scene = SceneTunables_Default();
-	                usr->laneRestitution = 0.01f;
-	                usr->pinRestitution = 0.3f;
-	                usr->pinFriction = 0.3f;
-	                usr->pinMass = 1.53f;
-	                usr->ballRestitution = glm::clamp(g_ballCatalog[usr->myBall.id].restitution, 0.0f, 1.0f);
-	            }
-	        }
-
-	        ImGui::Spacing();
-	        ImGui::Text("Derived Physics Values (Live)");
-	        ImGui::Separator();
-
-	        if (ImGui::BeginTable("##physics_vals", 2, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg))
-	        {
-		            auto PreviewFrictionAtXZ = [&](float x, float z) -> float
-		            {
-		                float leftStartM = usr->leftOilFadeStartM;
-		                float leftEndM = usr->leftOilFadeEndM;
-		                float rightStartM = usr->rightOilFadeStartM;
-		                float rightEndM = usr->rightOilFadeEndM;
-		                if (leftStartM > leftEndM)
-		                    std::swap(leftStartM, leftEndM);
-		                if (rightStartM > rightEndM)
-		                    std::swap(rightStartM, rightEndM);
-
-		                float oilBlendX = BallFrictionTuning::LANE_HALF_WIDTH_M - BallFrictionTuning::OIL_BLEND_GUTTER_MARGIN_M;
-		                oilBlendX = glm::max(0.01f, oilBlendX);
-		                float oilSideT = glm::clamp(((-x) + oilBlendX) / (2.0f * oilBlendX), 0.0f, 1.0f);
-		                float oilStartM = glm::mix(leftStartM, rightStartM, oilSideT);
-		                float oilEndM = glm::mix(leftEndM, rightEndM, oilSideT);
-
-		                float zFadeStart = BallFrictionTuning::LANE_Z_START + oilStartM;
-		                float zFadeEnd = BallFrictionTuning::LANE_Z_START + oilEndM;
-		                float denom = (zFadeEnd - zFadeStart);
-		                float fadeT = (denom > 1e-6f) ? ((z - zFadeStart) / denom) : 1.0f;
-		                if (!std::isfinite(fadeT))
-		                    fadeT = 1.0f;
-		                fadeT = glm::clamp(fadeT, 0.0f, 1.0f);
-		                float ramp = smoothstep(0.0f, 1.0f, fadeT);
-		                ramp = powf(ramp, BallFrictionTuning::SKID_FADE_EASE_EXP);
-		                float oilT = glm::clamp(usr->laneOilThickness, 0.0f, 1.0f);
-		                float startScale = glm::mix(1.0f, usr->ballSkidStartScale, oilT);
-	                float mult = glm::mix(startScale, 1.0f, ramp);
-	                float edgeT = smoothstep(
-	                    BallFrictionTuning::SKID_EDGE_X_START,
-	                    BallFrictionTuning::SKID_EDGE_X_END,
-	                    glm::abs(x)
-	                );
-	                float edgeMult = glm::mix(1.0f, BallFrictionTuning::SKID_EDGE_MULT_AT_EDGE, edgeT);
-	                float skidZoneStrength = (1.0f - ramp);
-	                mult *= glm::mix(1.0f, edgeMult, skidZoneStrength);
-	                return glm::clamp(
-	                    usr->ballBaseFriction * mult, 0.0f, BallFrictionTuning::BALL_FRICTION_MAX
-	                );
-	            };
-
-            ImGui::TableSetupColumn("Parameter", ImGuiTableColumnFlags_WidthStretch);
-            ImGui::TableSetupColumn("Value", ImGuiTableColumnFlags_WidthStretch);
-            ImGui::TableHeadersRow();
-
-            ImGui::TableNextRow();
-            ImGui::TableSetColumnIndex(0);
-            ImGui::Text("desiredMass");
-            ImGui::TableSetColumnIndex(1);
-            ImGui::Text("%.2f", usr->desiredMass);
-
-            ImGui::TableNextRow();
-            ImGui::TableSetColumnIndex(0);
-            ImGui::Text("angularFactor");
-            ImGui::TableSetColumnIndex(1);
-            ImGui::Text("%.3f", usr->angularFactor);
-
-            ImGui::TableNextRow();
-            ImGui::TableSetColumnIndex(0);
-            ImGui::Text("smashingPower");
-            ImGui::TableSetColumnIndex(1);
-            ImGui::Text("%.1f", usr->smashingPower);
-
-            ImGui::TableNextRow();
-            ImGui::TableSetColumnIndex(0);
-            ImGui::Text("armImpulseAtThrow (kg*m/s)");
-            ImGui::TableSetColumnIndex(1);
-            ImGui::Text("%.2f", usr->armImpulseAtThrow);
-
-            ImGui::TableNextRow();
-            ImGui::TableSetColumnIndex(0);
-            ImGui::Text("lightnessBuff");
-            ImGui::TableSetColumnIndex(1);
-            ImGui::Text("%.2f", usr->lightnessBuff);
-
-            ImGui::TableNextRow();
-            ImGui::TableSetColumnIndex(0);
-            ImGui::Text("launchBuffEffective");
-            ImGui::TableSetColumnIndex(1);
-            ImGui::Text("%.2f", usr->launchBuffEffective);
-
-            ImGui::TableNextRow();
-            ImGui::TableSetColumnIndex(0);
-            ImGui::Text("ballRestitution");
-            ImGui::TableSetColumnIndex(1);
-            ImGui::Text("%.3f", usr->ballRestitution);
-
-	            ImGui::TableNextRow();
-	            ImGui::TableSetColumnIndex(0);
-	            ImGui::Text("ballBaseFriction");
-	            ImGui::TableSetColumnIndex(1);
-	            ImGui::Text("%.3f", usr->ballBaseFriction);
-
-	            ImGui::TableNextRow();
-	            ImGui::TableSetColumnIndex(0);
-	            ImGui::Text("ballSkid");
-	            ImGui::TableSetColumnIndex(1);
-	            ImGui::Text("%.2f", usr->ballSkid);
-
-	            ImGui::TableNextRow();
-	            ImGui::TableSetColumnIndex(0);
-	            ImGui::Text("ballSkidStartScale");
-	            ImGui::TableSetColumnIndex(1);
-	            ImGui::Text("%.2f", usr->ballSkidStartScale);
-
-            ImGui::TableNextRow();
-            ImGui::TableSetColumnIndex(0);
-            ImGui::Text("angularStrength");
-            ImGui::TableSetColumnIndex(1);
-            ImGui::Text(
-                "%.3f (angFac×smash×0.02)", usr->angularFactor * usr->smashingPower * 0.02f
-            );
-
-            ImGui::TableNextRow();
-            ImGui::TableSetColumnIndex(0);
-            ImGui::Text("spinStrength");
-            ImGui::TableSetColumnIndex(1);
-            ImGui::Text(
-                "%.3f (angFac×smash×0.008)", usr->angularFactor * usr->smashingPower * 0.008f
-            );
-
-	            ImGui::TableNextRow();
-	            ImGui::TableSetColumnIndex(0);
-	            ImGui::Text("currentFriction @ start(z=-18.3)");
-	            ImGui::TableSetColumnIndex(1);
-	            ImGui::Text("%.3f", PreviewFrictionAtXZ(0.0f, BallFrictionTuning::LANE_Z_START));
-
-	            ImGui::TableNextRow();
-	            ImGui::TableSetColumnIndex(0);
-	            ImGui::Text("currentFriction @ start edge");
-	            ImGui::TableSetColumnIndex(1);
-	            ImGui::Text(
-	                "%.3f",
-	                PreviewFrictionAtXZ(
-	                    BallFrictionTuning::LANE_HALF_WIDTH_M * 0.9f, BallFrictionTuning::LANE_Z_START
-	                )
-	            );
-
-	            ImGui::TableNextRow();
-	            ImGui::TableSetColumnIndex(0);
-		            ImGui::Text("currentFriction @ skidFadeStart");
-		            ImGui::TableSetColumnIndex(1);
-		            ImGui::Text(
-		                "%.3f",
-		                PreviewFrictionAtXZ(
-		                    0.0f,
-		                    BallFrictionTuning::LANE_Z_START + 0.5f * (usr->leftOilFadeStartM + usr->rightOilFadeStartM)
-		                )
-		            );
-
-	            ImGui::TableNextRow();
-	            ImGui::TableSetColumnIndex(0);
-	            ImGui::Text("currentFriction @ end(z=-5)");
-	            ImGui::TableSetColumnIndex(1);
-	            ImGui::Text("%.3f", PreviewFrictionAtXZ(0.0f, BallFrictionTuning::LANE_Z_END));
-
-	            ImGui::EndTable();
-	        }
-
-		        if (ImGui::CollapsingHeader("📐 Formula Reference"))
-		        {
-		            ImGui::BulletText("angularStrength = angularFactor × smashingPower × 0.02f");
-		            ImGui::BulletText("spinStrength    = angularFactor × smashingPower × 0.008f");
-		            ImGui::BulletText("oilBlendX = LANE_HALF_WIDTH_M - OIL_BLEND_GUTTER_MARGIN_M");
-		            ImGui::BulletText("oilSideT = clamp(((-x) + oilBlendX)/(2*oilBlendX), 0..1)  // 0=left, 1=right");
-		            ImGui::BulletText("oilStartM = lerp(leftOilFadeStartM..rightOilFadeStartM, oilSideT)");
-		            ImGui::BulletText("oilEndM   = lerp(leftOilFadeEndM..rightOilFadeEndM, oilSideT)");
-		            ImGui::BulletText("zFadeStart = LANE_Z_START + oilStartM");
-		            ImGui::BulletText("zFadeEnd   = LANE_Z_START + oilEndM");
-		            ImGui::BulletText("fadeT = clamp((z - zFadeStart)/max(zFadeEnd-zFadeStart, eps), 0..1)");
-		            ImGui::BulletText("skidRamp = pow(smoothstep(0..1, fadeT), skidFadeEaseExp)");
-		            ImGui::BulletText("oilT = clamp(oilThickness, 0..1)");
-		            ImGui::BulletText("startScale = lerp(1..ballSkidStartScale, oilT)");
-		            ImGui::BulletText("skidMult = lerp(startScale..1, skidRamp)");
-		            ImGui::BulletText("edgeT = smoothstep(SKID_EDGE_X_START..SKID_EDGE_X_END, abs(x))");
-		            ImGui::BulletText("edgeMult = lerp(1..SKID_EDGE_MULT_AT_EDGE, edgeT)");
-		            ImGui::BulletText("skidMult *= lerp(1..edgeMult, (1 - skidRamp))");
-		            ImGui::BulletText("currentFriction = clamp(ballBaseFriction × skidMult, 0..BALL_FRICTION_MAX)");
-		            ImGui::BulletText("THROW counter-spin: low bite halves input drive; high bite adds bounded lateral-velocity assist");
-		        }
-
-        ImGui::End();
-    }
-    usr->imgui.endImgui();
 }
 
 usr->frameProfileGraph.mark(FrameProfileGraph::UiDraw);

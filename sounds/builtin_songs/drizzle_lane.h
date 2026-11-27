@@ -1092,7 +1092,7 @@ PATCH   4  7   3   3
 FM OP  TL AR DR SL SR RR SSG MUL DT RS AM
 FM 1    0 20 15  8  7  1   0   4  0  3  1
 FM 2    3 29 13  4  4  6   0   2  0  1  1
-FM 3    7 29 23  4  6  4   0   5  1  3  0
+FM 3    7 29 24  4 10  4   0   5  1  3  0
 FM 4    2 20 18  7  3  4   0   2 -1  2  1
 ENDINST
 INST 02
@@ -1115,7 +1115,7 @@ FM OP  TL AR DR SL SR RR SSG MUL DT RS AM
 FM 1    7 30 29  2 26 13   0   1  0  0  0
 FM 2   17 30 13  6  8 15   0   5  0  0  0
 FM 3   50 29 26 12  5 11   0   1  0  0  0
-FM 4   10 30 19  2 21 15   0   1  0  0  0
+FM 4   23 26 19  2 21 15   0   1  0  0  0
 MACRO 14 1 255 255 -18
 ENDINST
 INST 04
@@ -1135,10 +1135,10 @@ COLOR FFFF55
       ALG FB AMS FMS
 PATCH   5  7   0   0
 FM OP  TL AR DR SL SR RR SSG MUL DT RS AM
-FM 1    0 27  0 15 28 13   0   1  0  0  0
-FM 2    8 31 21  5 25 15   0   2  0  0  0
-FM 3   10 29 27  4 19 15   0   5  0  0  0
-FM 4   11 26 24  3 18 15   0   1  0  0  0
+FM 1    0 30  0 15 28 13   0   1  0  0  0
+FM 2   19 25 21  5 25 15   0   2  0  0  0
+FM 3   20 29 22  4 19 15   0   5  0  0  0
+FM 4   23 27 17  6 16 15   0   1  0  0  0
 ENDINST
 INST 0F
 NAME HAT_CLOSED
@@ -1147,9 +1147,9 @@ COLOR 00B0FF
 PATCH   4  7   0   0
 FM OP  TL AR DR SL SR RR SSG MUL DT RS AM
 FM 1    8 29 14 15 30 15   0   3  0  0  0
-FM 2   35 23 20  6 16 11   0   1  0  0  0
-FM 3   20 27 21 12 28  8   0   8  0  0  0
-FM 4   20 27 27 15 31  8   0   3  0  0  0
+FM 2   36 23 20  6 16 11   0   1  0  0  0
+FM 3   10 27 21 12 28  8   0   8  0  0  0
+FM 4   34 27 27 15 31  8   0   3  0  0  0
 ENDINST
 INST EB
 COLOR 8C9EFF

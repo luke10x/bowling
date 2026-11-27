@@ -67,7 +67,7 @@ Performance analysis stops callback timing and clears its samples.
 | `#49B5B0` | HUD: controls and screen effects | Before Clay UI work |
 | `#A9764B` | PREP: UI preparation | Before `Clay_BeginLayout` |
 | `#6BA8CF` | LAY: UI layout | Before `Clay_EndLayout` |
-| `#E2A15A` | DRAW: UI draw | After Clay, overlays, and optional ImGui |
+| `#E2A15A` | DRAW: UI draw | After Clay and overlays |
 | `#A6A6B0` | GRAPH: profile graph | After graph drawing |
 | `#E5D569` | SWAP: presentation | After FPS accounting and `SDL_GL_SwapWindow` |
 | `#FFFFFF` | MGEN: music chip generation | `generate_buffer` during music and fading music |

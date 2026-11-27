@@ -12,14 +12,12 @@ HEADER_SEARCH_PATHS = \
     $(PROJECT_DIR)/../3rdparty/JoltPhysics \
     $(PROJECT_DIR)/../3rdparty/glm \
     $(PROJECT_DIR)/../3rdparty/stb \
-    $(PROJECT_DIR)/../3rdparty/imgui \
     $(PROJECT_DIR)/../build/_deps/clay-src \
     $(PROJECT_DIR)/../../eggsfm \
     $(PROJECT_DIR)/../../ymfm/src \
     $(PROJECT_DIR)/../3rdparty/JoltPhysics/** \
     $(PROJECT_DIR)/../3rdparty/glm/** \
     $(PROJECT_DIR)/../3rdparty/stb/** \
-    $(PROJECT_DIR)/../3rdparty/imgui/** \
     $(PROJECT_DIR)/../build/_deps/clay-src/** \
     $(PROJECT_DIR)/../../eggsfm/** \
     $(PROJECT_DIR)/../../ymfm/src/** \

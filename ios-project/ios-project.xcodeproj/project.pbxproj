@@ -23,13 +23,6 @@
 		35761AC82F11DE980004DD94 /* CoreHaptics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 35761AC72F11DE970004DD94 /* CoreHaptics.framework */; };
 		35761ACA2F11DEC50004DD94 /* GameController.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 35761AC92F11DEC50004DD94 /* GameController.framework */; };
 		35761ACC2F11DEE60004DD94 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 35761ACB2F11DEE60004DD94 /* CoreMotion.framework */; };
-		35761AD62F1215A70004DD94 /* imgui_demo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 35761AD12F1215A70004DD94 /* imgui_demo.cpp */; };
-		35761AD72F1215A70004DD94 /* imgui_tables.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 35761AD22F1215A70004DD94 /* imgui_tables.cpp */; };
-		35761AD82F1215A70004DD94 /* imgui.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 35761AD32F1215A70004DD94 /* imgui.cpp */; };
-		35761AD92F1215A70004DD94 /* imgui_widgets.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 35761AD42F1215A70004DD94 /* imgui_widgets.cpp */; };
-		35761ADA2F1215A70004DD94 /* imgui_draw.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 35761AD52F1215A70004DD94 /* imgui_draw.cpp */; };
-		35761AE22F12164E0004DD94 /* imgui_impl_opengl3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 35761AE02F12164E0004DD94 /* imgui_impl_opengl3.cpp */; };
-		35761AE52F1216AD0004DD94 /* imgui_impl_sdl2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 35761AE42F1216AD0004DD94 /* imgui_impl_sdl2.cpp */; };
 		35761B092F1223960004DD94 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 35761B022F1223960004DD94 /* .gitignore */; };
 		35761B0A2F1223960004DD94 /* everything_tex.png in Resources */ = {isa = PBXBuildFile; fileRef = 35761B032F1223960004DD94 /* everything_tex.png */; };
 		35761B0B2F1223960004DD94 /* park.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 35761B042F1223960004DD94 /* park.jpg */; };
@@ -2604,14 +2597,6 @@
 		357613F12F11DCF40004DD94 /* hot_runtime.so */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = hot_runtime.so; sourceTree = "<group>"; };
 		357613F22F11DCF40004DD94 /* hot_runtime.so.dSYM */ = {isa = PBXFileReference; lastKnownFileType = wrapper.dsym; path = hot_runtime.so.dSYM; sourceTree = "<group>"; };
 		357613F32F11DCF40004DD94 /* hot_runtime.so.log */ = {isa = PBXFileReference; lastKnownFileType = text; path = hot_runtime.so.log; sourceTree = "<group>"; };
-		357613F52F11DCF40004DD94 /* imgui.o */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.objfile"; path = imgui.o; sourceTree = "<group>"; };
-		357613F62F11DCF40004DD94 /* imgui_demo.o */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.objfile"; path = imgui_demo.o; sourceTree = "<group>"; };
-		357613F72F11DCF40004DD94 /* imgui_draw.o */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.objfile"; path = imgui_draw.o; sourceTree = "<group>"; };
-		357613F82F11DCF40004DD94 /* imgui_impl_opengl3.o */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.objfile"; path = imgui_impl_opengl3.o; sourceTree = "<group>"; };
-		357613F92F11DCF40004DD94 /* imgui_impl_sdl2.o */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.objfile"; path = imgui_impl_sdl2.o; sourceTree = "<group>"; };
-		357613FA2F11DCF40004DD94 /* imgui_tables.o */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.objfile"; path = imgui_tables.o; sourceTree = "<group>"; };
-		357613FB2F11DCF40004DD94 /* imgui_widgets.o */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.objfile"; path = imgui_widgets.o; sourceTree = "<group>"; };
-		357613FC2F11DCF40004DD94 /* libimgui.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libimgui.a; sourceTree = "<group>"; };
 		357613FE2F11DCF40004DD94 /* build.make */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.make; path = build.make; sourceTree = "<group>"; };
 		357613FF2F11DCF40004DD94 /* cmake_clean.cmake */ = {isa = PBXFileReference; lastKnownFileType = text; path = cmake_clean.cmake; sourceTree = "<group>"; };
 		357614002F11DCF40004DD94 /* compiler_depend.make */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.make; path = compiler_depend.make; sourceTree = "<group>"; };
@@ -4137,17 +4122,6 @@
 		35761AC72F11DE970004DD94 /* CoreHaptics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreHaptics.framework; path = System/Library/Frameworks/CoreHaptics.framework; sourceTree = SDKROOT; };
 		35761AC92F11DEC50004DD94 /* GameController.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameController.framework; path = System/Library/Frameworks/GameController.framework; sourceTree = SDKROOT; };
 		35761ACB2F11DEE60004DD94 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
-		35761AD12F1215A70004DD94 /* imgui_demo.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = imgui_demo.cpp; path = ../3rdparty/imgui/imgui_demo.cpp; sourceTree = "<group>"; };
-		35761AD22F1215A70004DD94 /* imgui_tables.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = imgui_tables.cpp; path = ../3rdparty/imgui/imgui_tables.cpp; sourceTree = "<group>"; };
-		35761AD32F1215A70004DD94 /* imgui.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = imgui.cpp; path = ../3rdparty/imgui/imgui.cpp; sourceTree = "<group>"; };
-		35761AD42F1215A70004DD94 /* imgui_widgets.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = imgui_widgets.cpp; path = ../3rdparty/imgui/imgui_widgets.cpp; sourceTree = "<group>"; };
-		35761AD52F1215A70004DD94 /* imgui_draw.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = imgui_draw.cpp; path = ../3rdparty/imgui/imgui_draw.cpp; sourceTree = "<group>"; };
-		35761ADB2F1215F70004DD94 /* imgui_impl_sdl2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = imgui_impl_sdl2.h; path = ../3rdparty/imgui/backends/imgui_impl_sdl2.h; sourceTree = "<group>"; };
-		35761ADC2F1215F70004DD94 /* imgui_impl_opengl3.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = imgui_impl_opengl3.h; path = ../3rdparty/imgui/backends/imgui_impl_opengl3.h; sourceTree = "<group>"; };
-		35761ADF2F12164E0004DD94 /* imgui_impl_sdl2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = imgui_impl_sdl2.h; path = ../3rdparty/imgui/backends/imgui_impl_sdl2.h; sourceTree = "<group>"; };
-		35761AE02F12164E0004DD94 /* imgui_impl_opengl3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = imgui_impl_opengl3.cpp; path = ../3rdparty/imgui/backends/imgui_impl_opengl3.cpp; sourceTree = "<group>"; };
-		35761AE32F1216850004DD94 /* imgui_impl_opengl3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = imgui_impl_opengl3.cpp; path = ../3rdparty/imgui/backends/imgui_impl_opengl3.cpp; sourceTree = "<group>"; };
-		35761AE42F1216AD0004DD94 /* imgui_impl_sdl2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = imgui_impl_sdl2.cpp; path = ../3rdparty/imgui/backends/imgui_impl_sdl2.cpp; sourceTree = "<group>"; };
 		35761B022F1223960004DD94 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		35761B032F1223960004DD94 /* everything_tex.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = everything_tex.png; path = ../assets/files/everything_tex.png; sourceTree = SOURCE_ROOT; };
 		35761B042F1223960004DD94 /* park.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = park.jpg; sourceTree = "<group>"; };
@@ -4208,17 +4182,6 @@
 			isa = PBXGroup;
 			children = (
 				35761AF42F121F110004DD94 /* Assets */,
-				35761AE42F1216AD0004DD94 /* imgui_impl_sdl2.cpp */,
-				35761AE02F12164E0004DD94 /* imgui_impl_opengl3.cpp */,
-				35761AE32F1216850004DD94 /* imgui_impl_opengl3.cpp */,
-				35761ADF2F12164E0004DD94 /* imgui_impl_sdl2.h */,
-				35761ADC2F1215F70004DD94 /* imgui_impl_opengl3.h */,
-				35761ADB2F1215F70004DD94 /* imgui_impl_sdl2.h */,
-				35761AD32F1215A70004DD94 /* imgui.cpp */,
-				35761AD12F1215A70004DD94 /* imgui_demo.cpp */,
-				35761AD52F1215A70004DD94 /* imgui_draw.cpp */,
-				35761AD22F1215A70004DD94 /* imgui_tables.cpp */,
-				35761AD42F1215A70004DD94 /* imgui_widgets.cpp */,
 				3576081C2F116F2C0004DD94 /* ios-project */,
 				3576083D2F11CA430004DD94 /* Frameworks */,
 				3576081B2F116F2C0004DD94 /* Products */,
@@ -10228,21 +10191,6 @@
 			path = bin;
 			sourceTree = "<group>";
 		};
-		357613FD2F11DCF40004DD94 /* imgui */ = {
-			isa = PBXGroup;
-			children = (
-				357613F52F11DCF40004DD94 /* imgui.o */,
-				357613F62F11DCF40004DD94 /* imgui_demo.o */,
-				357613F72F11DCF40004DD94 /* imgui_draw.o */,
-				357613F82F11DCF40004DD94 /* imgui_impl_opengl3.o */,
-				357613F92F11DCF40004DD94 /* imgui_impl_sdl2.o */,
-				357613FA2F11DCF40004DD94 /* imgui_tables.o */,
-				357613FB2F11DCF40004DD94 /* imgui_widgets.o */,
-				357613FC2F11DCF40004DD94 /* libimgui.a */,
-			);
-			path = imgui;
-			sourceTree = "<group>";
-		};
 		357614092F11DCF40004DD94 /* boo.dir */ = {
 			isa = PBXGroup;
 			children = (
@@ -13433,7 +13381,6 @@
 			children = (
 				357613ED2F11DCF40004DD94 /* assimp */,
 				357613F42F11DCF40004DD94 /* bin */,
-				357613FD2F11DCF40004DD94 /* imgui */,
 				357615A12F11DCF40004DD94 /* jolt */,
 				357619E72F11DCF40004DD94 /* sdl2 */,
 				35761ABA2F11DCF40004DD94 /* usr */,
@@ -13562,13 +13509,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				35761AE52F1216AD0004DD94 /* imgui_impl_sdl2.cpp in Sources */,
-				35761AE22F12164E0004DD94 /* imgui_impl_opengl3.cpp in Sources */,
-				35761AD82F1215A70004DD94 /* imgui.cpp in Sources */,
-				35761AD62F1215A70004DD94 /* imgui_demo.cpp in Sources */,
-				35761AD72F1215A70004DD94 /* imgui_tables.cpp in Sources */,
-				35761AD92F1215A70004DD94 /* imgui_widgets.cpp in Sources */,
-				35761ADA2F1215A70004DD94 /* imgui_draw.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -13629,7 +13569,6 @@
 					"$(PROJECT_DIR)/../3rdparty/glm",
 					"$(PROJECT_DIR)/../build/_deps/clay-src",
 					"$(PROJECT_DIR)/../build/_deps/stb-src",
-					"$(PROJECT_DIR)/../3rdparty/imgui",
 					"$(PROJECT_DIR)/../3rdparty/JoltPhysics",
 					"$(PROJECT_DIR)/../../eggsfm",
 					"$(PROJECT_DIR)/../../ymfm/src",
@@ -13651,7 +13590,14 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/..",
 					"$(PROJECT_DIR)/../build/ios/usr/include",
+					"$(PROJECT_DIR)/../build/ios/usr/include/SDL2",
 					"$(PROJECT_DIR)/../build/_deps/clay-src",
+					"$(PROJECT_DIR)/../3rdparty/glm",
+					"$(PROJECT_DIR)/../build/_deps/stb-src",
+					"$(PROJECT_DIR)/../3rdparty/stb",
+					"$(PROJECT_DIR)/../3rdparty/JoltPhysics",
+					"$(PROJECT_DIR)/../../eggsfm",
+					"$(PROJECT_DIR)/../../ymfm/src",
 				);
 				INFOPLIST_FILE = "ios-project/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Angel Ball";

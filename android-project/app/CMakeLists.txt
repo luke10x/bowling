@@ -19,13 +19,6 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(stb)
 
 FetchContent_Declare(
-        imgui
-        GIT_REPOSITORY https://github.com/ocornut/imgui.git
-        GIT_TAG 1a31e31ae
-)
-FetchContent_MakeAvailable(imgui)
-
-FetchContent_Declare(
         jolt
         GIT_REPOSITORY https://github.com/jrouwe/JoltPhysics.git
         GIT_TAG v5.4.0
@@ -48,13 +41,6 @@ add_library(main SHARED
     ${GAME_SRC}/android-project/android_song_file_dialog.cpp
     ${GAME_SRC}/android-project/android_loss_ads.cpp
     
-    ${imgui_SOURCE_DIR}/imgui.cpp
-    ${imgui_SOURCE_DIR}/imgui_demo.cpp
-    ${imgui_SOURCE_DIR}/imgui_draw.cpp
-    ${imgui_SOURCE_DIR}/imgui_tables.cpp
-    ${imgui_SOURCE_DIR}/imgui_widgets.cpp
-    ${imgui_SOURCE_DIR}/backends/imgui_impl_sdl2.cpp
-    ${imgui_SOURCE_DIR}/backends/imgui_impl_opengl3.cpp
 )
 
 # Include paths
@@ -64,7 +50,6 @@ target_include_directories(main PRIVATE
     ${THIRDPARTY}/glm
     ${THIRDPARTY}/SDL/include
     ${stb_SOURCE_DIR}
-    ${imgui_SOURCE_DIR}
     ${jolt_SOURCE_DIR}
     ${GAME_ROOT}/../eggsfm
     ${GAME_ROOT}/../ymfm/src

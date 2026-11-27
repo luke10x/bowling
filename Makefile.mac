@@ -167,7 +167,6 @@ LDLIBS += -Wl,-rpath,@executable_path/../sdl2
 
 LDLIBS += -lJolt
 LDLIBS += $(PWD)/build/macos/usr/lib/libJolt.a
-LDLIBS += $(IMGUI_LIB)
 
 LDLIBS2 += $(PWD)/../ymfm/src/ymfm_misc.cpp
 LDLIBS2 += $(PWD)/../ymfm/src/ymfm_adpcm.cpp
@@ -176,27 +175,6 @@ LDLIBS2 += $(PWD)/../ymfm/src/ymfm_opn.cpp
 LDLIBS2 += $(PWD)/../eggsfm/xfm_patched_ym3438.cpp
 LDLIBS2 += $(PWD)/../eggsfm/xfm_impl.cpp
 LDLIBS2 += $(PWD)/./sounds/sounds.cpp
-
-IMGUI_DIR=$(PWD)/3rdparty/imgui
-CXXFLAGS += -I$(IMGUI_DIR)
-CXXFLAGS += -I$(IMGUI_DIR)/backends
-
-IMGUI_SOURCES += $(IMGUI_DIR)/imgui.cpp
-IMGUI_SOURCES += $(IMGUI_DIR)/imgui_demo.cpp
-IMGUI_SOURCES += $(IMGUI_DIR)/imgui_draw.cpp
-IMGUI_SOURCES += $(IMGUI_DIR)/imgui_tables.cpp
-IMGUI_SOURCES += $(IMGUI_DIR)/imgui_widgets.cpp
-IMGUI_SOURCES += $(IMGUI_DIR)/backends/imgui_impl_sdl2.cpp
-IMGUI_SOURCES += $(IMGUI_DIR)/backends/imgui_impl_opengl3.cpp
-IMGUI_BUILD_DIR := build/macos/imgui
-IMGUI_LIB := $(IMGUI_BUILD_DIR)/libimgui.a
-imgui:
-	mkdir -p $(IMGUI_BUILD_DIR)
-	for f in $(IMGUI_SOURCES); do \
-		$(CXX) $(CXXFLAGS) -c $$f -DIMGUI_IMPL_OPENGL_ES3 \
-			-o $(IMGUI_BUILD_DIR)/$$(basename $$f .cpp).o ; \
-	done
-	ar rcs $(IMGUI_LIB) $(IMGUI_BUILD_DIR)/*.o
 
 XXD_HEADERS := $(wildcard assets/xxd_mesh/*.c)	
 

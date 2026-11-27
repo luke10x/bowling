@@ -7,7 +7,7 @@ event-driven sequencing refactor; that design is still open for discussion.
 ## Current Baseline
 
 The main bottleneck found so far was the wasm build compiling game code, YMFM,
-`eggsfm`, ImGui, WAV data objects, and Jolt with `-O0`. Moving the release build
+`eggsfm`, WAV data objects, and Jolt with `-O0`. Moving the release build
 to `-O3 -flto` produced the largest observed improvement.
 
 Microbenchmark context:
@@ -37,7 +37,7 @@ Release mode:
 - Disables Emscripten assertions.
 - Builds Jolt with matching release defines.
 - Disables Jolt's Release-default debug renderer and profiler.
-- Builds Jolt, ImGui, and WAV data objects with matching optimization flags.
+- Builds Jolt and WAV data objects with matching optimization flags.
 
 Debug mode:
 

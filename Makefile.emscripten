@@ -188,28 +188,6 @@ LDLIBS += --pre-js $(PWD)/wasm/audio_safety.js
 LDLIBS += --shell-file $(PWD)/wasm/shell_itch_io.html
 
 LDLIBS += $(JOLT_LIB)
-LDLIBS += $(IMGUI_LIB)
-
-# ImGui library (built separately to avoid recompiling on code changes)
-IMGUI_DIR=$(PWD)/3rdparty/imgui
-IMGUI_BUILD_DIR=$(PWD)/build/emscripten/imgui
-IMGUI_LIB=$(IMGUI_BUILD_DIR)/libimgui.a
-
-imgui-lib: $(IMGUI_LIB)
-
-$(IMGUI_LIB): Makefile.emscripten
-	mkdir -p $(IMGUI_BUILD_DIR)
-	em++ -c $(OPTFLAGS) $(LTOFLAGS) -I$(IMGUI_DIR) -I$(IMGUI_DIR)/backends $(IMGUI_DIR)/imgui.cpp -DIMGUI_IMPL_OPENGL_ES3 -o $(IMGUI_BUILD_DIR)/imgui.o
-	em++ -c $(OPTFLAGS) $(LTOFLAGS) -I$(IMGUI_DIR) -I$(IMGUI_DIR)/backends $(IMGUI_DIR)/imgui_demo.cpp -DIMGUI_IMPL_OPENGL_ES3 -o $(IMGUI_BUILD_DIR)/imgui_demo.o
-	em++ -c $(OPTFLAGS) $(LTOFLAGS) -I$(IMGUI_DIR) -I$(IMGUI_DIR)/backends $(IMGUI_DIR)/imgui_draw.cpp -DIMGUI_IMPL_OPENGL_ES3 -o $(IMGUI_BUILD_DIR)/imgui_draw.o
-	em++ -c $(OPTFLAGS) $(LTOFLAGS) -I$(IMGUI_DIR) -I$(IMGUI_DIR)/backends $(IMGUI_DIR)/imgui_tables.cpp -DIMGUI_IMPL_OPENGL_ES3 -o $(IMGUI_BUILD_DIR)/imgui_tables.o
-	em++ -c $(OPTFLAGS) $(LTOFLAGS) -I$(IMGUI_DIR) -I$(IMGUI_DIR)/backends $(IMGUI_DIR)/imgui_widgets.cpp -DIMGUI_IMPL_OPENGL_ES3 -o $(IMGUI_BUILD_DIR)/imgui_widgets.o
-	em++ -c $(OPTFLAGS) $(LTOFLAGS) -I$(IMGUI_DIR) -I$(IMGUI_DIR)/backends -s USE_SDL=2 $(IMGUI_DIR)/backends/imgui_impl_sdl2.cpp -DIMGUI_IMPL_OPENGL_ES3 -o $(IMGUI_BUILD_DIR)/imgui_impl_sdl2.o
-	em++ -c $(OPTFLAGS) $(LTOFLAGS) -I$(IMGUI_DIR) -I$(IMGUI_DIR)/backends $(IMGUI_DIR)/backends/imgui_impl_opengl3.cpp -DIMGUI_IMPL_OPENGL_ES3 -o $(IMGUI_BUILD_DIR)/imgui_impl_opengl3.o
-	emar rcs $(IMGUI_LIB) $(IMGUI_BUILD_DIR)/*.o
-
-CXXFLAGS += -I$(IMGUI_DIR)
-CXXFLAGS += -I$(IMGUI_DIR)/backends
 
 ASSMAN ?= $(PWD)/build/macos/bin/assman
 MINIGAME_ANIM_CACHE_HEADER := $(PWD)/assets/xxd_mesh/minigame_anim_cache.h
@@ -230,7 +208,7 @@ $(MINIGAME_ANIM_CACHE_HEADER): $(ASSMAN) $(MINIGAME_ANIM_CACHE_CFG) $(MINIGAME_A
 $(PWD)/wasm/ads_config.js $(PWD)/wasm/ads.txt: $(PWD)/ads_config.h $(PWD)/scripts/generate_ads_config.py
 	python3 $(PWD)/scripts/generate_ads_config.py
 
-main: $(JOLT_LIB) imgui-lib $(VERSION_HEADER) $(VERSION_JSON) $(STAMPED_SW) $(PWA_LOGO_OUTPUT) $(PWA_ICON_192) $(PWA_ICON_512) $(TXL_GENERATED) $(TXL_FONT_GENERATED) $(MINIGAME_ANIM_CACHE_HEADER) $(PWD)/wasm/ads_config.js $(PWD)/wasm/ads.txt font-audit
+main: $(JOLT_LIB) $(VERSION_HEADER) $(VERSION_JSON) $(STAMPED_SW) $(PWA_LOGO_OUTPUT) $(PWA_ICON_192) $(PWA_ICON_512) $(TXL_GENERATED) $(TXL_FONT_GENERATED) $(MINIGAME_ANIM_CACHE_HEADER) $(PWD)/wasm/ads_config.js $(PWD)/wasm/ads.txt font-audit
 	mkdir -p build/emscripten/www
 
 	time $(CXX) $(CXXFLAGS) \
@@ -255,4 +233,4 @@ test:
 clean:
 	true
 
-.PHONY: main jolt imgui-lib test clean
+.PHONY: main jolt test clean

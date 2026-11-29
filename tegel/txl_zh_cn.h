@@ -608,7 +608,7 @@ TXL_STORY_3104 =
     "你未曾滑落，此路仍在手中。\n"
     "前方破碎的玻璃，预告一座城的倾覆。\n"
     "一扇窗先破，满城便有了裂隙。\n"
-    "越过那道光，蛾摩拉的命数已定。\n"; // Context: Speaker: Ezekiel. Level 4 completion, leading to the broken-glass level.
+    "越过那道光，此城的命数已定。\n"; // Context: Speaker: Ezekiel. Level 4 completion, leading to the broken-glass level.
 TXL_STORY_3040 =
     "往那座城，吾只能行至此处。\n"
     "玻璃彼岸，另有天使掌其疆土。\n"
@@ -622,7 +622,7 @@ TXL_STORY_3041 =
 TXL_STORY_3140 =
     "破窗之后，吾之教导至此而终。\n"
     "基路伯正等你，教你更严酷的局。\n"
-    "去见蛾摩拉门前，守城的天使。\n"
+    "去见城门前，守城的天使。\n"
     "此城已在召唤，清算不容再迟。\n"; // Context: Speaker: Ezekiel. Level 5 completion, before meeting Cherub.
 TXL_STORY_3141 =
     "见他之前，且往商人堂中。\n"
@@ -630,12 +630,12 @@ TXL_STORY_3141 =
     "按你的手法选球，再赴更艰难之局。\n"
     "可要吾为你，此刻打开商店？\n"; // Context: Speaker: Ezekiel. First shop prompt before the Cherub encounter.
 TXL_STORY_3005 =
-    "吾乃基路伯。是谁步入蛾摩拉？\n"
+    "吾乃基路伯。是谁步入罪城？\n"
     "此城罪孽生根，竟自称理所应当。\n"
     "破窗所获，终化作水晶之光。\n"
-    "收取它们，清算尚需更多力量。\n"; // Context: Speaker: Cherubel. Level 6 (Gomorrah) introduction by Cherub.
+    "收取它们，清算尚需更多力量。\n"; // Context: Speaker: Cherubel. Level 6 (the City) introduction by Cherub.
 TXL_STORY_3105 =
-    "你已踏入蛾摩拉，罪人藏身之城。\n"
+    "你已踏入罪人藏身之城。\n"
     "随吾越过，力量沉积的荒漠。\n"
     "水晶在沙下苏醒，化作可用之力。\n"
     "取回这座城，从天界窃去的所有。\n"; // Context: Speaker: Cherubel. Level 6 completion, leading to the Energy Pyramid.
@@ -665,17 +665,17 @@ TXL_STORY_3107 =
     "吾不入那深处，自有守护者索其应得。\n"
     "去吧，让地底的黑暗迎接你。\n"; // Context: Speaker: Cherubel. Level 8 completion, leading to Seraphel's mines.
 TXL_STORY_3008 =
-    "蛾摩拉已染瘟疫，此事须藏心底。\n"
+    "此城已染瘟疫，此事须藏心底。\n"
     "瘟疫已尽其功，吾称之为拯救。\n"
     "此乃吾最后之业，事毕便将离去。\n"
-    "那座城的命数，早已刻入其心。\n"; // Context: Speaker: Seraphel. Before Level 11 (Grey Desert / Cemetery): Seraphel describes the plague at Gomorrah.
+    "那座城的命数，早已刻入其心。\n"; // Context: Speaker: Seraphel. Before Level 11 (Grey Desert / Cemetery): Seraphel describes the plague in the city.
 TXL_STORY_3108 =
     "吾之事已毕，你之事方始。\n"
-    "蛾摩拉仍在，暗日之下等待。\n"
+    "此城仍在，暗日之下等待。\n"
     "座天使将于城中，接过你的前路。\n"
-    "去吧，以你的手，写下此城的终局。\n"; // Context: Speaker: Seraphel. After winning Level 11, before Level 12: Seraphel departs and sends the player to Thrones in Gomorrah.
+    "去吧，以你的手，写下此城的终局。\n"; // Context: Speaker: Seraphel. After winning Level 11, before Level 12: Seraphel departs and sends the player to Thrones in the city.
 TXL_STORY_3009 =
-    "吾乃撒拉弗。此地是所罗门的矿井。\n"
+    "吾乃撒拉弗。此地是君王的矿井。\n"
     "水晶之力，在大地深处闪耀。\n"
     "它不会因怜悯而起，亦不应祈求而来。\n"
     "深入地底，取出长眠于此的力量。\n"; // Context: Speaker: Seraphel. Level 9 (Mines) introduction by Seraphel.
@@ -695,12 +695,12 @@ TXL_STORY_3110 =
     "随吾往城外去，墓地正在前方。\n"
     "你将见裁断，如何落到众人身上。\n"; // Context: Speaker: Seraphel. After winning Level 10, before Level 11 (Grey Desert / Cemetery).
 TXL_STORY_3011 =
-    "吾乃座天使，蛾摩拉的罪已满盈。\n"
+    "吾乃座天使，此城之罪已满盈。\n"
     "不法之行，已断送它的来日。\n"
     "吾知自身之重，亦知降下时的后果。\n"
-    "助吾在翼影之下，将此城烧作灰烬。\n"; // Context: Speaker: Thrones. Level 12 introduction: Thrones judges Gomorrah.
+    "助吾在翼影之下，将此城烧作灰烬。\n"; // Context: Speaker: Thrones. Level 12 introduction: Thrones judges the city.
 TXL_STORY_3111 =
-    "蛾摩拉已燃，浓烟直上长空。\n"
+    "此城已燃，浓烟直上长空。\n"
     "高塔倾颓，骄矜的根基尽毁。\n"
     "此片火场之外，尚有最后一事。\n"
     "大地本身，亦须向烈火作答。\n"; // Context: Speaker: Thrones. Level 12 completion, leading to Judgment Day.

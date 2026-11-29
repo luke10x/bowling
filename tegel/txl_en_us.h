@@ -225,7 +225,7 @@ TXL_LEVEL7_TITLE = "LEVEL 7  DESERT OF POWER"; // Used in: campaign and results 
 TXL_LEVEL7_SUBTITLE = "Desert  Face Cherubel"; // Used in: gameplay/HUD (game.cpp)
 TXL_LEVEL8_TITLE = "LEVEL 8  WOOD BEFORE THE MINES"; // Used in: campaign and results windows (clayton/win_stack.h), gameplay/HUD (game.cpp)
 TXL_LEVEL8_SUBTITLE = "Forest  Face Cherubel"; // Used in: gameplay/HUD (game.cpp)
-TXL_LEVEL9_TITLE = "LEVEL 9  KING SOLOMON'S CRYSTAL MINES"; // Used in: campaign and results windows (clayton/win_stack.h), gameplay/HUD (game.cpp)
+TXL_LEVEL9_TITLE = "LEVEL 9  THE KING'S CRYSTAL MINES"; // Used in: campaign and results windows (clayton/win_stack.h), gameplay/HUD (game.cpp)
 TXL_LEVEL9_SUBTITLE = "Crystal Mines  Face Seraphel"; // Used in: gameplay/HUD (game.cpp)
 TXL_LEVEL10_TITLE = "LEVEL 10  THE POWERPLANT"; // Used in: campaign and results windows (clayton/win_stack.h), gameplay/HUD (game.cpp)
 TXL_LEVEL10_SUBTITLE = "Powerplant  Face Seraphel"; // Used in: gameplay/HUD (game.cpp)
@@ -610,9 +610,9 @@ TXL_STORY_3141 =
     "Take care to choose how yours is made.\n"; // Context: Speaker: Ezekiel. First shop prompt before the Cherub encounter.
 TXL_STORY_3005 =
     "I am Cherubel. Who are you?\n"
-    "Gomorrah, town of sin, lies in view.\n"
+    "The city, steeped in sin, lies in view.\n"
     "We'll gather crystals, shatter glass;\n"
-    "Its deeds shall meet judgment as we pass.\n"; // Context: Speaker: Cherubel. Level 6 (Gomorrah) introduction by Cherub.
+    "Its deeds shall meet judgment as we pass.\n"; // Context: Speaker: Cherubel. Level 6 (the City) introduction by Cherub.
 TXL_STORY_3105 =
     "Their way of life has sealed their fate;\n"
     "We angels judge; we do not wait.\n"
@@ -647,17 +647,17 @@ TXL_STORY_3008 =
     "We angels keep this secret close:\n"
     "The plague has served the work we chose.\n"
     "We say it saved them from their sin;\n"
-    "Yet silence waits where songs had been.\n"; // Context: Speaker: Seraphel. Before Level 11 (Grey Desert / Cemetery): Seraphel describes the plague at Gomorrah.
+    "Yet silence waits where songs had been.\n"; // Context: Speaker: Seraphel. Before Level 11 (Grey Desert / Cemetery): Seraphel describes the plague in the city.
 TXL_STORY_3108 =
     "My work is done; yours starts tonight.\n"
-    "Gomorrah must be set alight.\n"
+    "The city must be set alight.\n"
     "We part; an angel waits for you,\n"
-    "To help destroy the city too.\n"; // Context: Speaker: Seraphel. After winning Level 11, before Level 12: Seraphel departs and sends the player to Thrones in Gomorrah.
+    "To help destroy the city too.\n"; // Context: Speaker: Seraphel. After winning Level 11, before Level 12: Seraphel departs and sends the player to Thrones in the city.
 TXL_STORY_3009 =
     "I'm Seraphel. These crystals shine\n"
-    "In Solomon's deep, hidden mine.\n"
+    "In the King's deep, hidden mine.\n"
     "Deep in the earth, their layers lie,\n"
-    "Till time shall bid them burst on high.\n"; // Context: Speaker: Seraphel. Level 9 (Mines) introduction by Seraphel.
+    "Till time shall bid them burst on high.\n"; // Context: Speaker: Seraphel. Level 9 (the King's Mines) introduction by Seraphel.
 TXL_STORY_3109 =
     "The Lamb breaks yet another seal.\n"
     "Each day, the kingdom grows more real.\n"
@@ -677,9 +677,9 @@ TXL_STORY_3011 =
     "I am the fourth seal's angel here.\n"
     "This town must blaze with fire and fear.\n"
     "Its sinful deeds have earned the flame;\n"
-    "Now ash shall be its only name.\n"; // Context: Speaker: Thrones. Level 12 introduction: Thrones judges Gomorrah.
+    "Now ash shall be its only name.\n"; // Context: Speaker: Thrones. Level 12 introduction: Thrones judges the city.
 TXL_STORY_3111 =
-    "Gomorrah burns; its smoke climbs high.\n"
+    "The city burns; its smoke climbs high.\n"
     "The city lies hushed beneath ash-grey skies.\n"
     "One final task before we part:\n"
     "We'll strike at evil's very heart.\n"; // Context: Speaker: Thrones. Level 12 completion, leading to Judgment Day.

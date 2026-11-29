@@ -632,7 +632,7 @@ TXL_STORY_3104 =
     "そなたは滑らず、道を手に保ちたり。\n"
     "次なる割れガラスは、町の崩れを告げる。\n"
     "ひとつの窓の破れから、滅びは始まる。\n"
-    "その光る裂け目の先に、ゴモラの定めがある。\n"; // Context: Speaker: Ezekiel. Level 4 completion, leading to the broken-glass level.
+    "その光る裂け目の先に、町の定めがある。\n"; // Context: Speaker: Ezekiel. Level 4 completion, leading to the broken-glass level.
 TXL_STORY_3040 =
     "あの町へ、われが歩めるのはここまで。\n"
     "ガラスの向こうは、別の天使の領地。\n"
@@ -646,7 +646,7 @@ TXL_STORY_3041 =
 TXL_STORY_3140 =
     "割れた窓の先で、われの教えは終わる。\n"
     "ケルビムは待つ、より厳しき試しを携えて。\n"
-    "ゴモラの門を守る者に、会いに行け。\n"
+    "町の門を守る者に、会いに行け。\n"
     "町は呼ぶ、その報いは待たぬ。\n"; // Context: Speaker: Ezekiel. Level 5 completion, before meeting Cherub.
 TXL_STORY_3141 =
     "彼に会う前に、商人のもとを訪ねよ。\n"
@@ -654,12 +654,12 @@ TXL_STORY_3141 =
     "手に合うものを選べ、次の試しのため。\n"
     "いま店を、開いてやろうか。\n"; // Context: Speaker: Ezekiel. First shop prompt before the Cherub encounter.
 TXL_STORY_3005 =
-    "われはケルビム。誰ぞ、ゴモラに入る者は。\n"
+    "われはケルビム。罪深き町へ来たか。\n"
     "ここでは罪が根を張り、己を正しきものと呼ぶ。\n"
     "割れガラスの収穫は、やがて結晶の光となる。\n"
-    "集めよ、裁きにはなお力が要る。\n"; // Context: Speaker: Cherubel. Level 6 (Gomorrah) introduction by Cherub.
+    "集めよ、裁きにはなお力が要る。\n"; // Context: Speaker: Cherubel. Level 6 (the City) introduction by Cherub.
 TXL_STORY_3105 =
-    "罪人の隠れる町、ゴモラを歩みたり。\n"
+    "罪人の隠れる町を歩みたり。\n"
     "次はわれと越えよ、力を秘めた荒野を。\n"
     "砂の下では結晶が目覚め、力となる。\n"
     "町が天より盗みしものを、取り戻せ。\n"; // Context: Speaker: Cherubel. Level 6 completion, leading to the Energy Pyramid.
@@ -689,17 +689,17 @@ TXL_STORY_3107 =
     "われは入らぬ、その深みは彼女の領分。\n"
     "進め、地の底の闇に迎えられよ。\n"; // Context: Speaker: Cherubel. Level 8 completion, leading to Seraphel's mines.
 TXL_STORY_3008 =
-    "ゴモラに疫病あり、このことは胸に秘めよ。\n"
+    "この町に疫病あり、このことは胸に秘めよ。\n"
     "疫病は役目を果たし、われは救いと呼ぶ。\n"
     "これがわれの最後の務め、やがて別れん。\n"
-    "町の定めは、その胸に刻まれている。\n"; // Context: Speaker: Seraphel. Before Level 11 (Grey Desert / Cemetery): Seraphel describes the plague at Gomorrah.
+    "町の定めは、その胸に刻まれている。\n"; // Context: Speaker: Seraphel. Before Level 11 (Grey Desert / Cemetery): Seraphel describes the plague in the city.
 TXL_STORY_3108 =
     "われの務めは終わり、そなたの務めは始まる。\n"
-    "暗き日の下で、ゴモラは待つ。\n"
+    "暗き日の下で、町は待つ。\n"
     "町に立つ座天使が、そなたを迎えよう。\n"
-    "進め、その手で町の終わりをなせ。\n"; // Context: Speaker: Seraphel. After winning Level 11, before Level 12: Seraphel departs and sends the player to Thrones in Gomorrah.
+    "進め、その手で町の終わりをなせ。\n"; // Context: Speaker: Seraphel. After winning Level 11, before Level 12: Seraphel departs and sends the player to Thrones in the city.
 TXL_STORY_3009 =
-    "われはセラフィム。ここはソロモンの鉱山。\n"
+    "われはセラフィム。ここは王の鉱山。\n"
     "地の底に、結晶の力は輝く。\n"
     "慈悲にも祈りにも、その力は応じぬ。\n"
     "深く掘れ、眠れる力を取り出せ。\n"; // Context: Speaker: Seraphel. Level 9 (Mines) introduction by Seraphel.
@@ -719,12 +719,12 @@ TXL_STORY_3110 =
     "町の壁を越え、墓地へと来たれ。\n"
     "裁きが人々に何をなすか、そこで見よ。\n"; // Context: Speaker: Seraphel. After winning Level 10, before Level 11 (Grey Desert / Cemetery).
 TXL_STORY_3011 =
-    "われは座天使、ゴモラの罪は満ちたり。\n"
+    "われは座天使、この町の罪は満ちたり。\n"
     "法なき行いが、その明日を奪った。\n"
     "われは己の重さを知る、降りるときの災いも。\n"
-    "翼の下で、町を灰にする手を貸せ。\n"; // Context: Speaker: Thrones. Level 12 introduction: Thrones judges Gomorrah.
+    "翼の下で、町を灰にする手を貸せ。\n"; // Context: Speaker: Thrones. Level 12 introduction: Thrones judges the city.
 TXL_STORY_3111 =
-    "ゴモラは燃え、煙は空へ昇る。\n"
+    "町は燃え、煙は空へ昇る。\n"
     "塔は崩れ、おごれる礎は滅びる。\n"
     "されどこの火の先に、最後の務めがある。\n"
     "大地そのものが、火に答えねばならぬ。\n"; // Context: Speaker: Thrones. Level 12 completion, leading to Judgment Day.

@@ -602,9 +602,9 @@ TXL_STORY_3141 =
     "Ir ne visi kamuoliai vienodos kokybės.\n"; // Context: Speaker: Ezekiel. First shop prompt before the Cherub encounter.
 TXL_STORY_3005 =
     "Aš esu Kerubas. O kas esi tu?\n"
-    "Čia nuodėmių miestas, Gomora vardu.\n"
+    "Čia miestas, nuodėmėmis garsus.\n"
     "Mes rinksime nitratus ir daužysime stiklus,\n"
-    "Galiausiai jų darbus teismas pasvers visus.\n"; // Context: Speaker: Cherubel. Level 6 (Gomorrah) introduction by Cherub.
+    "Galiausiai jų darbus teismas pasvers visus.\n"; // Context: Speaker: Cherubel. Level 6 (the City) introduction by Cherub.
 TXL_STORY_3105 =
     "Už tai kaip jie gyvena, ateis jų valanda\n"
     "Jie bus nubausti, tai angelų pareiga.\n"
@@ -637,17 +637,17 @@ TXL_STORY_3107 =
     "Tau teks nusileisti į tamsias kasyklas.\n"; // Context: Speaker: Cherubel. Level 8 completion, leading to Seraphel's mines.
 TXL_STORY_3008 =
     "Tegul lieka tai mūsų, angelų, paslaptis:\n"
-    "Maras Gomoroj atliko, ką turėjo;\n"
+    "Maras mieste atliko, ką turėjo;\n"
     "Mes sakom: nuo nuodėmių jis gelbėjo;\n"
-    "Bet miestą apgaubė tyli naktis.\n"; // Context: Speaker: Seraphel. Before Level 11 (Grey Desert / Cemetery): Seraphel describes the plague at Gomorrah.
+    "Bet miestą apgaubė tyli naktis.\n"; // Context: Speaker: Seraphel. Before Level 11 (Grey Desert / Cemetery): Seraphel describes the plague in the city.
 TXL_STORY_3108 =
     "Mano darbas baigtas, bet tau tik pradžia.\n"
-    "Gomora privalo sudegti nakčia.\n"
+    "Miestas privalo sudegti nakčia.\n"
     "Atėjo laikas mums išsiskirti;\n"
-    "Kitas angelas padės tau miestą naikinti.\n"; // Context: Speaker: Seraphel. After winning Level 11, before Level 12: Seraphel departs and sends the player to Thrones in Gomorrah.
+    "Kitas angelas padės tau miestą naikinti.\n"; // Context: Speaker: Seraphel. After winning Level 11, before Level 12: Seraphel departs and sends the player to Thrones in the city.
 TXL_STORY_3009 =
     "Aš — Serafelė, o čia kristalų saugyklos,\n"
-    "Karaliaus Saliamono nitratų kasyklos.\n"
+    "Karaliaus nitratų kasyklos.\n"
     "Nitratų sankloda giliai po žeme\n"
     "Prasiverš į paviršių, kai išauš valanda.\n"; // Context: Speaker: Seraphel. Level 9 (Mines) introduction by Seraphel.
 TXL_STORY_3109 =
@@ -669,10 +669,10 @@ TXL_STORY_3011 =
     "Aš esu ketvirtojo antspaudo angelas,\n"
     "Šitas miestas privalo degti kaip fakelas.\n"
     "Jie pagarsėjo savo nuodėmingais darbais.\n"
-    "Laikas atėjo pavirst pelenais.\n"; // Context: Speaker: Thrones. Level 12 introduction: Thrones judges Gomorrah.
+    "Laikas atėjo pavirst pelenais.\n"; // Context: Speaker: Thrones. Level 12 introduction: Thrones judges the city.
 TXL_STORY_3111 =
-    "Gomora liepsnoja, ir jos dūmai kyla.\n"
-    "Po pilku pelenų dangum Gomora tyli.\n"
+    "Miestas liepsnoja, ir jo dūmai kyla.\n"
+    "Po pilku pelenų dangum jis tyli.\n"
     "Kitas darbas tau jau bus paskutinis —\n"
     "Galutinai sunaikinsime blogio šaltinį.\n"; // Context: Speaker: Thrones. Level 12 completion, leading to Judgment Day.
 TXL_STORY_3012 =

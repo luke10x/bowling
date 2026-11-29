@@ -20,23 +20,23 @@ nitro are the practical rituals through which the campaign is carried out.
    anointing cleanse the lane; re-oiling symbolically burns away corruption.
 4. **Ice:** punishment turns cold. The player learns that the path can make a
    soul slip as easily as a ball.
-5. **Broken Window:** the edge of Gomorrah. Breaking glass begins the city's
+5. **Broken Window:** the edge of the City. Breaking glass begins the city's
    ruin; Ezekiel hands the player to Cherubel.
-6. **Gomorrah:** Cherubel reveals a city defined by sin. Glass, destruction,
+6. **City:** Cherubel reveals a city defined by sin. Glass, destruction,
    and collected power become part of the angels' work.
 7. **Power and Nitro:** angelic power is drawn from the earth and claimed back
    from humankind. It fuels NITRO and turns the bowling ball into an
    accelerant of the campaign.
 8. **Forest:** the angels strip the world of trees and use the remaining wood
    as both obstacle and weapon before the mines.
-9. **Solomon's Mines:** Seraphel guards the underground power store. The
+9. **King's Mines:** Seraphel guards the underground power store. The
    resource is prepared for the punishment to come.
 10. **Plague and the city:** Seraphel claims the plague served its purpose and
     calls it a rescue from sin. The city's silence makes that claim unsettling.
 11. **Factory:** humankind's machines are portrayed as stealing angelic power.
     The angels reclaim it and threaten evil with hypothetical hellfire.
-12. **Return to Gomorrah:** Ofanija brings the city to flame and ash.
-13. **Judgment Day:** the scope widens from Gomorrah to the whole Earth. The
+12. **Return to the City:** Ofanija brings the city to flame and ash.
+13. **Judgment Day:** the scope widens from the City to the whole Earth. The
     old world is burned away.
 
 ## The ending

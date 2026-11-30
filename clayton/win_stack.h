@@ -3102,12 +3102,6 @@ inline void WindowStack::renderCreditsWindow(Clayton *clayton)
     Clay_TextElementConfig titleCfg = CLAY_THEME_TEXT_TITLE;
     Clay_TextElementConfig bodyCfg = CLAY_THEME_TEXT_BODY;
     Clay_TextElementConfig buttonCfg = CLAY_THEME_TEXT_BUTTON;
-    Clay_String authorLine = ClayArena_FormatString(
-        &clayton->clayArena,
-        Txl_Get(clayton->uiLanguage, TXL_CREDITS_AUTHOR_FMT),
-        Txl_Get(clayton->uiLanguage, TXL_CREDITS_AUTHOR_NAME)
-    );
-
     CLAY(CLAY_ID("CreditsWindow"), CLAY_THEME_WINDOW_PANEL)
     {
         CLAY(
@@ -3134,8 +3128,9 @@ inline void WindowStack::renderCreditsWindow(Clayton *clayton)
                         .layoutDirection = CLAY_TOP_TO_BOTTOM}}
         )
         {
-            CLAY_TEXT(authorLine, CLAY_TEXT_CONFIG(bodyCfg));
-            CLAY_TEXT(clayton->txl(TXL_CREDITS_TRACKER), CLAY_TEXT_CONFIG(bodyCfg));
+            CLAY_TEXT(clayton->txl(TXL_CREDITS_CREATOR), CLAY_TEXT_CONFIG(bodyCfg));
+            CLAY_TEXT(clayton->txl(TXL_CREDITS_MUSIC), CLAY_TEXT_CONFIG(bodyCfg));
+            CLAY_TEXT(clayton->txl(TXL_CREDITS_CUSTOM_MUSIC), CLAY_TEXT_CONFIG(bodyCfg));
             CLAY_TEXT(clayton->txl(TXL_CREDITS_CHARACTER_BASE), CLAY_TEXT_CONFIG(bodyCfg));
             CLAY_TEXT(clayton->txl(TXL_CREDITS_CHEST), CLAY_TEXT_CONFIG(bodyCfg));
             CLAY_TEXT(clayton->txl(TXL_CREDITS_MIXAMO), CLAY_TEXT_CONFIG(bodyCfg));
